@@ -2198,21 +2198,29 @@
       <button id="tabChat"  aria-selected="false">Chat</button>
     </div>
 
+    <!-- Order matters here, and it was wrong until 2026-11-28. The actions are
+         the only thing that advances the day, and they sat last: measured on a
+         390x844 phone the first action button was at y=1273, a screen and a
+         half below the street, behind the goal card (215px) and the odds card
+         (153px). 57 consecutive players earned credibility on the street and
+         not one reached Day 2. The day loop now comes first; whoami, the goal
+         and the odds are context and read better under it anyway.
+         mgwrap is position:fixed, so where it sits in here changes nothing. -->
     <div id="panelCamp">
-      <p class="whoami" id="whoami"></p>
-      <div class="badges" id="badges"></div>
       <div class="mgwrap hidden" id="mgwrap">
-      <div class="mgcard">
-        <div id="mghost"></div>
-        <button class="mg-skip" id="mgSkip">Skip this one</button>
+        <div class="mgcard">
+          <div id="mghost"></div>
+          <button class="mg-skip" id="mgSkip">Skip this one</button>
+        </div>
       </div>
-    </div>
-    <div class="goal hidden" id="goal"></div>
-    <button class="odds" id="odds" type="button"></button>
-    <div class="phases" id="phases"></div>
+      <div class="phases" id="phases"></div>
       <div class="tag" id="actLbl"></div>
       <div class="actions" id="acts"></div>
       <p class="upnext" id="upnext"></p>
+      <p class="whoami" id="whoami"></p>
+      <div class="badges" id="badges"></div>
+      <div class="goal hidden" id="goal"></div>
+      <button class="odds" id="odds" type="button"></button>
       <div class="log" id="log"></div>
     </div>
 
@@ -2342,7 +2350,7 @@
 <script type="module">
 import { newGame, doAction, canDo, unlocked, ACTIONS, phaseOf, nextUnlock, postingOdds, rivalOf,
          computePosting, CHOICES, GOAL, goalStatus,
-         shareText, MAX_DAY, STAT_MAX } from './game.js?v=20261126111410';
+         shareText, MAX_DAY, STAT_MAX } from './game.js?v=20261128180524';
 
 /* ---------- scene coordinates ----------
    The scene is scaled by a transform (see the stage), so a native
@@ -2373,11 +2381,11 @@ const TS = (document.getElementById('scene').offsetWidth || 375) / 375;
 const ALLAWEE_NOTE = 'Allawee ₦77,000 — e never enter.';
 import { initNet, joinCamp, syncPlayer, platoonBoard, recentChat, postChat,
          postSuggestion, reportMessage, awardBoard, myAwards, laughChat,
-         setPresence, campRoster, renameMe, setAvatar, online, prizeBoard, myPrize, platoonWar, claimPlatoonWin, logAd, savePushSub } from './net.js?v=20261126111410';
-import { startMusic, stopMusic, musicOn, audioState, audioSupported, setRain, whenSilenced, wakeAudio, audible, say, sfx, BEAT, BAR } from './audio.js?v=20261126111410';
+         setPresence, campRoster, renameMe, setAvatar, online, prizeBoard, myPrize, platoonWar, claimPlatoonWin, logAd, savePushSub } from './net.js?v=20261128180524';
+import { startMusic, stopMusic, musicOn, audioState, audioSupported, setRain, whenSilenced, wakeAudio, audible, say, sfx, BEAT, BAR } from './audio.js?v=20261128180524';
 import { playHoop, playPenalty, playQuiz, playRegister, playParade,
          playMami, playHustle, playManOWar, playSaed, playSocial,
-         playDodge, playSocialise, playRehearse } from './minigames.js?v=20261126111410';
+         playDodge, playSocialise, playRehearse } from './minigames.js?v=20261128180524';
 
 /* Every dance animation is expressed in beats, so the steps are on-tempo
    whether or not the sound is playing — and genuinely on the beat when it is. */
@@ -11540,6 +11548,9 @@ const invitedPlatoon = () => { try { const v = parseInt(localStorage.getItem(INV
 
 let s = null;
 const SAVE = 'otondo:v1';
+/* Set the first time a player is carried down to the action list. Once they
+   know the second screen is there, never move the page under them again. */
+const SEEN_ACTS = 'otondo:sawActs';
 try { const raw = localStorage.getItem(SAVE); if (raw) s = JSON.parse(raw); } catch {}
 function save(){ try { localStorage.setItem(SAVE, JSON.stringify(s)); } catch {} if (joined && s) syncPlayer(s); }   // street cred and money reach the server too (net.js throttles to one sync in 30s)
 
@@ -11578,6 +11589,19 @@ function enterCamp(){
   checkStreak();
   mine = [];                       // last run's badges are not this run's
   drawBadges();
+
+  /* Reordering panelCamp lifted the first action from y=1273 to roughly the
+     fold; on a real phone, with browser chrome, "roughly the fold" is still
+     out of sight. So the first time only, carry the player down to it. The
+     street is what everyone finds on their own — this is the half of the game
+     that pays off the 21 days, and it was never being found. Behind the streak
+     popup if one is up, which is fine: dismissing it reveals the actions. */
+  try {
+    if (!localStorage.getItem(SEEN_ACTS)){
+      localStorage.setItem(SEEN_ACTS, '1');
+      setTimeout(() => $('actLbl').scrollIntoView({ behavior: 'smooth', block: 'start' }), 900);
+    }
+  } catch {}
 }
 $('start').onclick = enterCamp;
 $('again').onclick = () => {
