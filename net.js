@@ -2,7 +2,7 @@
    Every function is failure-tolerant on purpose: if Supabase is unset, slow,
    or down, the game must still be playable. Nothing here throws upward. */
 
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from './config.js?v=20261128180524';
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from './config.js?v=20261129193019';
 
 const TOKEN_KEY = 'otondo:token';
 let sb = null, token = null, channel = null;
@@ -174,6 +174,30 @@ export async function platoonBoard() {
     boardCache = data; boardAt = Date.now();
     return data;
   } catch (e) { console.warn('[otondo] board failed:', e.message); return boardCache; }
+}
+
+/* Today's turnout (supabase/today.sql), cached for five minutes. Presence
+   answers "who is connected right now", which on a quiet hour is just you;
+   this answers "has anyone else played today", which is what a lone player in
+   an apparently empty camp actually wants to know.
+
+   Returns { today, total } or null — null both when Supabase is unreachable
+   and on a database where today.sql has not been run, so the caller must treat
+   a missing answer as "say nothing" rather than as a zero. Announcing
+   "0 played today" because a migration is missing would be worse than the
+   silence it replaced. */
+let pulseCache = null, pulseAt = 0;
+export async function campPulse() {
+  if (!sb) return null;
+  if (pulseCache && Date.now() - pulseAt < 300000) return pulseCache;
+  try {
+    const { data, error } = await sb.rpc('camp_pulse');
+    if (error) throw error;
+    const row = Array.isArray(data) ? data[0] : data;   // returns table(...) arrives as an array
+    if (!row) return pulseCache;
+    pulseCache = row; pulseAt = Date.now();
+    return row;
+  } catch (e) { console.warn('[otondo] camp pulse failed:', e.message); return pulseCache; }
 }
 
 export async function recentChat(limit = 30) {

@@ -1606,8 +1606,14 @@
   .intro p{margin:.3em 0 1.1em;font-size:16px}
   input{font:inherit;width:100%;padding:14px;border:1px solid var(--line);
     border-radius:12px;margin-bottom:10px;background:var(--white)}
-  .live{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700;
+  .live{display:flex;align-items:center;flex-wrap:wrap;gap:3px 7px;font-size:12px;font-weight:700;
     color:var(--muted);margin:-4px 0 12px;letter-spacing:.04em}
+  /* Today's turnout. order:1 puts it AFTER the ▾ caret, because the caret
+     belongs to the name list the pill opens and this number does not — a
+     caret sitting between the two would promise it expands them both.
+     Empty until the server answers, so it costs nothing in single player, and
+     the row wraps rather than overflowing once the counts reach four digits. */
+  .liveToday{order:1;font-weight:700;opacity:.72;white-space:nowrap}
   .live i{width:8px;height:8px;border-radius:50%;background:#bbb;flex:none}
   .live.on i{background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.2)}
   .live.on{cursor:pointer;user-select:none}
@@ -2189,7 +2195,7 @@
     <p class="liteNote hidden" id="liteNote">🪶 Lite mode is on: fewer effects, so the game runs smoother on this device.
       <button type="button" id="liteOff">Turn off</button></p>
     <div class="live" id="live" role="button" tabindex="0"
-         aria-expanded="false" aria-controls="whoList"><i></i><span>Single player</span></div>
+         aria-expanded="false" aria-controls="whoList"><i></i><span>Single player</span><b class="liveToday" id="liveToday"></b></div>
     <div class="who hidden" id="whoList"></div>
     <div class="tabs" role="tablist">
       <button id="tabCamp"  aria-selected="true">Camp</button>
@@ -2350,7 +2356,7 @@
 <script type="module">
 import { newGame, doAction, canDo, unlocked, ACTIONS, phaseOf, nextUnlock, postingOdds, rivalOf,
          computePosting, CHOICES, GOAL, goalStatus,
-         shareText, MAX_DAY, STAT_MAX } from './game.js?v=20261128180524';
+         shareText, MAX_DAY, STAT_MAX } from './game.js?v=20261129193019';
 
 /* ---------- scene coordinates ----------
    The scene is scaled by a transform (see the stage), so a native
@@ -2381,11 +2387,11 @@ const TS = (document.getElementById('scene').offsetWidth || 375) / 375;
 const ALLAWEE_NOTE = 'Allawee ₦77,000 — e never enter.';
 import { initNet, joinCamp, syncPlayer, platoonBoard, recentChat, postChat,
          postSuggestion, reportMessage, awardBoard, myAwards, laughChat,
-         setPresence, campRoster, renameMe, setAvatar, online, prizeBoard, myPrize, platoonWar, claimPlatoonWin, logAd, savePushSub } from './net.js?v=20261128180524';
-import { startMusic, stopMusic, musicOn, audioState, audioSupported, setRain, whenSilenced, wakeAudio, audible, say, sfx, BEAT, BAR } from './audio.js?v=20261128180524';
+         setPresence, campRoster, renameMe, setAvatar, online, prizeBoard, myPrize, platoonWar, claimPlatoonWin, logAd, savePushSub, campPulse } from './net.js?v=20261129193019';
+import { startMusic, stopMusic, musicOn, audioState, audioSupported, setRain, whenSilenced, wakeAudio, audible, say, sfx, BEAT, BAR } from './audio.js?v=20261129193019';
 import { playHoop, playPenalty, playQuiz, playRegister, playParade,
          playMami, playHustle, playManOWar, playSaed, playSocial,
-         playDodge, playSocialise, playRehearse } from './minigames.js?v=20261128180524';
+         playDodge, playSocialise, playRehearse } from './minigames.js?v=20261129193019';
 
 /* Every dance animation is expressed in beats, so the steps are on-tempo
    whether or not the sound is playing — and genuinely on the beat when it is. */
@@ -12356,6 +12362,31 @@ function setLive(n){
   else if (!$('whoList').classList.contains('hidden')) drawWho();
 }
 
+/* "1 otondo in camp now" is true and it is also the emptiest sentence in the
+   game: presence can only ever count who is connected this second, and at most
+   hours of the day that is one person — you. Nothing about the camp being busy
+   survived into what a new player actually saw.
+
+   So the pill carries the day's figure next to it. Below THIN the day is not
+   worth announcing (nobody is impressed by "2 played today", and "1" is just
+   you looking at yourself), and we show the all-time total instead — a bigger
+   number and an equally true one. Both come from camp_pulse(); if that RPC is
+   missing or the network is down the element stays empty and the pill reads
+   exactly as it did before. We never print a zero. */
+const PULSE_THIN = 3;
+let pulse = null;
+async function drawPulse(){
+  const el = $('liveToday');
+  if (!el) return;
+  if (!online()){ el.textContent = ''; return; }
+  pulse = (await campPulse()) || pulse;
+  const today = Number(pulse && pulse.today) || 0;
+  const total = Number(pulse && pulse.total) || 0;
+  el.textContent = today >= PULSE_THIN ? `\u00b7 ${fmt(today)} played today`
+                 : total > 0           ? `\u00b7 ${fmt(total)} have camped`
+                 : '';
+}
+
 /* The rival's own posting, rolled once and kept, so the card says the same
    thing every time it is opened. Beating somebody is the part worth screenshot-
    ting — "I got Lagos, Chidi got Zamfara" is a better share than a bare result. */
@@ -13319,6 +13350,11 @@ initNet({
   /* Show any badge you are already wearing without making you open the tab —
      a returning winner should see it the second the camp screen loads. */
   drawPrizeHook();         // first: the leader line on the start card should not wait behind the awards (2026-11-24)
+  drawPulse();             // how many played today, beside the live count
+  /* Refreshed when the tab comes back rather than on a timer: a phone left on
+     the camp screen for an hour should not keep asking, and campPulse() caches
+     for five minutes so flicking between tabs costs nothing. */
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) drawPulse(); });
   mine = await myAwards();
   drawBadges();
   pushPresence();          // a resumed save is already in camp
