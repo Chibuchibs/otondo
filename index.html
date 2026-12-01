@@ -1606,6 +1606,9 @@
   .intro p{margin:.3em 0 1.1em;font-size:16px}
   input{font:inherit;width:100%;padding:14px;border:1px solid var(--line);
     border-radius:12px;margin-bottom:10px;background:var(--white)}
+  /* The DeyPlay verification string: present and readable, but it is
+     bookkeeping, not something a player needs to read. */
+  .verifyTag{opacity:.45;letter-spacing:.06em;font-size:11px}
   .live{display:flex;align-items:center;flex-wrap:wrap;gap:3px 7px;font-size:12px;font-weight:700;
     color:var(--muted);margin:-4px 0 12px;letter-spacing:.04em}
   /* Today's turnout. order:1 puts it AFTER the ▾ caret, because the caret
@@ -2350,13 +2353,20 @@
     <a href="mailto:hello@otondo.ng?subject=Otondo%20feedback">Send feedback</a>
     <span class="sep">·</span>
     <a href="#" id="liteToggle">Lite mode: off</a>
+    <!-- DeyPlay creator verification (hello@deyplay.ng, 2026-11-28, game 255).
+         They fetch this page and look for the literal string, so it has to be
+         real text in the markup — not a comment, not injected by script, not
+         display:none. Dimmed rather than hidden for that reason. Safe to drop
+         once the verified badge is showing on the listing. -->
+    <span class="sep">·</span>
+    <span class="verifyTag">DEYPLAY-CEGRLPG2</span>
   </footer>
 </div>
 
 <script type="module">
 import { newGame, doAction, canDo, unlocked, ACTIONS, phaseOf, nextUnlock, postingOdds, rivalOf,
          computePosting, CHOICES, GOAL, goalStatus,
-         shareText, MAX_DAY, STAT_MAX } from './game.js?v=20261129193019';
+         shareText, MAX_DAY, STAT_MAX } from './game.js?v=20261130163046';
 
 /* ---------- scene coordinates ----------
    The scene is scaled by a transform (see the stage), so a native
@@ -2387,11 +2397,11 @@ const TS = (document.getElementById('scene').offsetWidth || 375) / 375;
 const ALLAWEE_NOTE = 'Allawee ₦77,000 — e never enter.';
 import { initNet, joinCamp, syncPlayer, platoonBoard, recentChat, postChat,
          postSuggestion, reportMessage, awardBoard, myAwards, laughChat,
-         setPresence, campRoster, renameMe, setAvatar, online, prizeBoard, myPrize, platoonWar, claimPlatoonWin, logAd, savePushSub, campPulse } from './net.js?v=20261129193019';
-import { startMusic, stopMusic, musicOn, audioState, audioSupported, setRain, whenSilenced, wakeAudio, audible, say, sfx, BEAT, BAR } from './audio.js?v=20261129193019';
+         setPresence, campRoster, renameMe, setAvatar, online, prizeBoard, myPrize, platoonWar, claimPlatoonWin, logAd, savePushSub, campPulse } from './net.js?v=20261130163046';
+import { startMusic, stopMusic, musicOn, audioState, audioSupported, setRain, whenSilenced, wakeAudio, audible, say, sfx, BEAT, BAR } from './audio.js?v=20261130163046';
 import { playHoop, playPenalty, playQuiz, playRegister, playParade,
          playMami, playHustle, playManOWar, playSaed, playSocial,
-         playDodge, playSocialise, playRehearse } from './minigames.js?v=20261129193019';
+         playDodge, playSocialise, playRehearse } from './minigames.js?v=20261130163046';
 
 /* Every dance animation is expressed in beats, so the steps are on-tempo
    whether or not the sound is playing — and genuinely on the beat when it is. */
