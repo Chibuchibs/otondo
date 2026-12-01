@@ -2033,6 +2033,83 @@
   footer .sep{opacity:.45;margin:0 6px}
   .hidden{display:none!important}
   @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+  /* ---------- DETTY DECEMBER (2026-11-30) ---------- */
+  .ddLights{position:absolute;left:0;top:0;height:34px;z-index:5;pointer-events:none}
+  .ddLights svg{display:block;overflow:visible}
+  .ddLights .xb{animation:xbTw 1.3s steps(1) infinite}
+  @keyframes xbTw{50%{opacity:.3}}
+  .scene.tod-night .ddLights ellipse,.scene.tod-dusk .ddLights ellipse{filter:drop-shadow(0 0 2.5px currentColor)}
+  .scene.lite .ddLights ellipse{filter:none}
+  .ddFw{position:absolute;width:0;height:0;z-index:0;pointer-events:none}
+  .ddFw i{position:absolute;left:-1.5px;top:-1.5px;width:3px;height:3px;border-radius:50%;
+    animation:fwOut 1.25s cubic-bezier(.15,.7,.3,1) forwards}
+  .ddFw.big i{width:4px;height:4px}
+  @keyframes fwOut{0%{transform:rotate(var(--a)) translateY(0);opacity:1}70%{opacity:1}
+    100%{transform:rotate(var(--a)) translateY(-30px) translateX(2px);opacity:0}}
+  .ddFw.big i{animation-name:fwOutBig}
+  @keyframes fwOutBig{0%{transform:rotate(var(--a)) translateY(0);opacity:1}70%{opacity:1}100%{transform:rotate(var(--a)) translateY(-44px);opacity:0}}
+  .ddFw b{position:absolute;left:-7px;top:-7px;width:14px;height:14px;border-radius:50%;background:#fff8d6;
+    animation:fwFlash .35s ease-out forwards}
+  @keyframes fwFlash{from{transform:scale(.3);opacity:1}to{transform:scale(1.8);opacity:0}}
+  .ddHat{transform-box:fill-box;transform-origin:30% 100%;animation:hatFlop .5s ease-in-out infinite alternate;pointer-events:none}
+  @keyframes hatFlop{to{transform:rotate(4deg)}}
+  .ddParty{position:absolute;bottom:3px;width:146px;height:84px;z-index:1;pointer-events:none;transition:none;
+    opacity:0;transform:scale(.6,.2);transform-origin:50% 100%}
+  .ddParty.on{opacity:1;transform:none;transition:opacity .35s,transform .45s cubic-bezier(.3,1.6,.5,1)}
+  .ddParty svg,.ddSpk svg,.ddDancer svg{display:block;width:100%;height:100%;overflow:visible}
+  .owbBal{animation:balBob 1.4s ease-in-out infinite alternate}
+  @keyframes balBob{to{transform:rotate(9deg) translateY(-2px)}}
+  .ddSpk{position:absolute;bottom:3px;width:20px;height:42px;z-index:2;pointer-events:none;opacity:0;transition:opacity .4s}
+  .ddSpk.on{opacity:1}
+  .owbCone{transform-box:fill-box;transform-origin:center;animation:cone .22s ease-in-out infinite alternate}
+  @keyframes cone{to{transform:scale(1.18)}}
+  .ddDancer{position:absolute;bottom:3px;width:30px;height:60px;z-index:2;pointer-events:none;opacity:0;transition:opacity .4s;
+    transform-origin:50% 100%;animation:owbDance .46s ease-in-out infinite alternate}
+  .ddDancer.on{opacity:1}
+  @keyframes owbDance{from{transform:rotate(-7deg) translateY(0)}to{transform:rotate(7deg) translateY(-3px)}}
+  .ddDancer .owbArmL,.ddDancer .owbArmR{transform-box:fill-box;animation:owbArm .46s ease-in-out infinite alternate}
+  .ddDancer .owbArmL{transform-origin:100% 100%}
+  .ddDancer .owbArmR{transform-origin:0 100%;animation-direction:alternate-reverse}
+  @keyframes owbArm{from{transform:rotate(-16deg)}to{transform:rotate(14deg)}}
+  .ddDancer.cheer{animation:owbCheer .3s ease-in-out 6 alternate}
+  @keyframes owbCheer{from{transform:translateY(0)}to{transform:translateY(-9px)}}
+  .scene.lite .ddDancer .owbArmL,.scene.lite .ddDancer .owbArmR{animation:none}
+  .ddNoteMus{position:absolute;bottom:44px;z-index:3;pointer-events:none;font:900 11px/1 system-ui,sans-serif;color:#fff;
+    text-shadow:0 1px 2px rgba(0,0,0,.6);animation:musUp 1.8s ease-out forwards}
+  @keyframes musUp{from{transform:translate(0,0);opacity:1}to{transform:translate(12px,-34px) rotate(20deg);opacity:0}}
+  .ddCash{position:absolute;z-index:6;width:12px;height:6px;border-radius:1px;background:linear-gradient(90deg,#5aa469,#8bd39a);
+    box-shadow:0 0 0 .6px #2f6e3e;pointer-events:none;animation:cashFall 1.4s ease-in forwards}
+  @keyframes cashFall{from{transform:translate(0,0) rotate(0);opacity:1}
+    to{transform:translate(var(--dx),70px) rotate(var(--r));opacity:.15}}
+  .walletTag.choose.owbTag{background:var(--owb,#c2185b);padding:4px 5px 5px;border-radius:7px;box-shadow:0 2px 6px rgba(0,0,0,.3);
+    flex-direction:column;align-items:center;gap:3px;animation:tagBob .8s ease-in-out infinite alternate}
+  .walletTag.choose.owbTag::after{display:block;content:'';position:absolute;left:50%;top:100%;margin-left:-4px;border:4px solid transparent;border-top-color:var(--owb,#c2185b);pointer-events:none}
+  .owbTag .chkLine{font:900 9.5px/1.15 system-ui,sans-serif;color:#fff;letter-spacing:.02em;white-space:nowrap}
+  .owbTag .lvRow{display:flex;gap:4px}
+  .walletTag .owbSpray{background:#1f7a46}
+  .walletTag .owbChop{background:#e2611b}
+  .owbTag .hgPat{display:block;width:100%;height:3px;border-radius:2px;background:rgba(255,255,255,.2);overflow:hidden}
+  .owbTag .hgPat i{display:block;height:100%;width:100%;background:#f2c200;transform-origin:left}
+  .japaCar .tapTag{background:#1e3a8a;bottom:118%}
+  .japaCar .japaWave{transform-box:fill-box;transform-origin:0 100%;animation:japaWave .35s ease-in-out infinite alternate}
+  @keyframes japaWave{to{transform:rotate(-24deg)}}
+  .ddSay{position:absolute;left:50%;bottom:122%;transform:translateX(-50%);white-space:nowrap;pointer-events:none;
+    background:#fff;color:#1d1a10;font:800 7.5px/1 system-ui,sans-serif;padding:3px 5px;border-radius:5px;box-shadow:0 1px 4px rgba(0,0,0,.3);
+    font-style:normal;animation:saySide 2.4s ease-out forwards}
+  @keyframes saySide{0%{opacity:0;transform:translateX(-50%) translateY(4px)}12%,80%{opacity:1;transform:translateX(-50%)}100%{opacity:0}}
+  .santaRide .ddSay{background:#d62828;color:#fff;animation-duration:3.6s}
+  .ddBox{position:absolute;bottom:6px;width:22px;height:22px;z-index:6;transform:translateX(-50%);cursor:pointer;
+    animation:boxDrop .7s cubic-bezier(.3,1.5,.5,1)}
+  .ddBox::before{content:'';position:absolute;inset:-14px -16px}
+  .ddBox svg{display:block;width:100%;height:100%}
+  .ddBox .tapTag{background:#d62828}
+  .ddBox.open{animation:boxOpen .5s ease-out forwards}
+  .ddBox.gone{transition:opacity .5s;opacity:0}
+  @keyframes boxDrop{from{transform:translateX(-50%) translateY(-40px)}to{transform:translateX(-50%)}}
+  @keyframes boxOpen{to{transform:translateX(-50%) scale(1.6);opacity:.2}}
+  .ddAlbum{margin-top:14px;padding-top:12px;border-top:1px dashed rgba(0,0,0,.18)}
+  .ddAlbum h3{color:#c1272d}
+  .cardDrop.ddDrop .cdNew{background:#c1272d;color:#fff}
 </style>
 </head>
 <body>
@@ -2389,7 +2466,7 @@
 <script type="module">
 import { newGame, doAction, canDo, unlocked, ACTIONS, phaseOf, nextUnlock, postingOdds, rivalOf,
          computePosting, CHOICES, GOAL, goalStatus,
-         shareText, MAX_DAY, STAT_MAX } from './game.js?v=20261130171110';
+         shareText, MAX_DAY, STAT_MAX } from './game.js?v=20261130173655';
 
 /* ---------- scene coordinates ----------
    The scene is scaled by a transform (see the stage), so a native
@@ -2421,11 +2498,11 @@ const ALLAWEE_NOTE = 'Allawee ₦77,000 — e never enter.';
 import { initNet, joinCamp, syncPlayer, platoonBoard, recentChat, postChat,
          postSuggestion, reportMessage, awardBoard, myAwards, laughChat,
          setPresence, campRoster, renameMe, setAvatar, online, prizeBoard, myPrize, platoonWar, claimPlatoonWin, logAd, savePushSub, campPulse,
-         myInvite, claimInvite, inviteRewards, hasToken } from './net.js?v=20261130171110';
-import { startMusic, stopMusic, musicOn, audioState, audioSupported, setRain, whenSilenced, wakeAudio, audible, say, sfx, BEAT, BAR } from './audio.js?v=20261130171110';
+         myInvite, claimInvite, inviteRewards, hasToken } from './net.js?v=20261130173655';
+import { startMusic, stopMusic, musicOn, audioState, audioSupported, setRain, whenSilenced, wakeAudio, audible, say, sfx, BEAT, BAR } from './audio.js?v=20261130173655';
 import { playHoop, playPenalty, playQuiz, playRegister, playParade,
          playMami, playHustle, playManOWar, playSaed, playSocial,
-         playDodge, playSocialise, playRehearse } from './minigames.js?v=20261130171110';
+         playDodge, playSocialise, playRehearse } from './minigames.js?v=20261130173655';
 
 /* Every dance animation is expressed in beats, so the steps are on-tempo
    whether or not the sound is playing — and genuinely on the beat when it is. */
@@ -7029,7 +7106,8 @@ function haggleTry(){
 function startHaggle(p, x){
   /* this street's routes: painted on the bus, and he calls where it is going */
   const routes = HAGGLE_ROUTES[DISTRICTS_ON ? shownDistrict : 0] || HAGGLE_ROUTES[0];
-  const [route, start] = routes[Math.floor(Math.random() * routes.length)];
+  const [route, fare] = routes[Math.floor(Math.random() * routes.length)];
+  const start = ddFare(fare);                                    // December price (Detty December)
   const to = route.split(' – ')[1];
   const dest = to.length <= 3 ? to : to[0] + to.slice(1).toLowerCase();
   const seed = Math.floor(Math.random() * 8), n = Math.floor(Math.random() * 12);
@@ -7068,7 +7146,7 @@ function haggleTagHtml(h){
 }
 function openHaggle(){
   const h = haggle, box = sceneEl.sceneRect();
-  h.line = `${h.dest}! ${naira(h.start)}, enter!`;
+  h.line = dettyOn() ? `${h.dest}! December price, ${naira(h.start)}!` : `${h.dest}! ${naira(h.start)}, enter!`;
   const tag = document.createElement('div');
   tag.className = 'walletTag choose hagTag';
   tag.innerHTML = haggleTagHtml(h);
@@ -7239,7 +7317,8 @@ function drawCardsBox(){
   box.innerHTML = `<h3>📒 LAGOS STREET CARDS · ${n}/${CARDS.length}</h3>
     <p class="cbSub">Deal with the street to collect them. Rare + legendary cards pay credibility. Collect all ${CARDS.length}: <b>+${naira(CARD_SET_BONUS.money)} +${CARD_SET_BONUS.cred} cred</b>.</p>
     <div class="cbBar"><i style="width:${Math.round(n / CARDS.length * 100)}%"></i></div>
-    <div class="cardsGrid">${CARDS.map(c => cardHtml(c, !cards[c.id])).join('')}</div>`;
+    <div class="cardsGrid">${CARDS.map(c => cardHtml(c, !cards[c.id])).join('')}</div>`
+    + (dettyOn() ? ddCardsHtml() : '');
   box.classList.remove('hidden');
 }
 function openCards(){ tab('awards'); setTimeout(() => $('cardsBox').scrollIntoView({ behavior: 'smooth', block: 'start' }), 120); }
@@ -7320,6 +7399,7 @@ function wahalaDone(w){
 }
 function track(evt, n = 1){
   if (!s) return;
+  dettyTrack(evt);                                  // the December album (Detty December block)
   if (CARDS_ON) CARDS.filter(c => c.evt === evt).forEach(earnCard);
   if (!WAHALA_ON) return;
   rollWahala();
@@ -13586,6 +13666,550 @@ if ('serviceWorker' in navigator && window.isSecureContext)
   addEventListener('appinstalled', () => { chip.classList.add('hidden'); prompt = null; });
   if (standalone()) chip.classList.add('hidden');
 })();
+
+/* ======================= DETTY DECEMBER (2026-11-30, user: "now lets do detty december") =======================
+   1 Dec to 6 Jan, Lagos time, on all five streets. ?detty=on / ?detty=off to force it for testing.
+   - Christmas bulbs swagged across the top of the street, twinkling; fireworks and knockout bangers in the sky.
+   - YOUR corper wears a Santa hat.
+   - OWAMBE: a party canopy pops up (each street its own aso-ebi, celebrant and banner), aunties in gele dancing,
+     speakers bouncing. Spray ₦1,000 (+cred, belle; 1 in 4 the celebrant sprays you back ₦3,000), or gatecrash
+     for jollof (usually +belle, sometimes the bouncer catches you: -cred). Or waka pass.
+   - JAPA car: suitcases on the roof, airport-bound. Tap it before it leaves: the japa uncle dashes you something.
+     Admiralty Way gets the most (Lekki to the airport), every street gets some.
+   - FATHER CHRISTMAS on an okada drops a Christmas box once a day. Tap it to open it.
+   - December danfo price: fares up by half, "December price!".
+   - Five December cards, their own album, set bonus. A welcome popup the first time. */
+var DETTY_Q = new URLSearchParams(location.search).get('detty');
+/* lagosDay(): the wahala's own, defined with the daily wahala */
+function dettyOn(){
+  if (DETTY_Q === 'on') return true;
+  if (DETTY_Q === 'off') return false;
+  const d = lagosDay();
+  return d >= '2026-12-01' && d <= '2027-01-06';
+}
+function ddFare(f){ return dettyOn() ? Math.round(f * 1.5 / 50) * 50 : f; }
+var DD_COLS = ['#ff3b3b', '#2ee06f', '#ffd23f', '#3fa9ff', '#ff7ad9'];
+var ddN = () => (DISTRICTS_ON ? shownDistrict : 0) || 0;
+function ddFree(){
+  return s && !document.hidden && !spray && !haggle && !check && !love && !wallet && !ddParty
+    && jumpTag.style.display === 'none' && !sceneEl.classList.contains('dancing')
+    && !sceneEl.querySelector('.pickup, .convoy, .goat');
+}
+function ddPay(d, who, label){
+  if (d.money) s.money += d.money;
+  if (d.cred) s.cred = Math.max(0, (s.cred || 0) + d.cred);
+  if (d.belle) s.belle = Math.min(STAT_MAX, Math.max(0, (s.belle || 0) + d.belle));
+  if (d.energy) s.energy = Math.min(STAT_MAX, Math.max(0, (s.energy || 0) + d.energy));
+  const bits = [d.money ? (d.money > 0 ? '+' : '-') + naira(Math.abs(d.money)) : '', d.cred ? `${d.cred > 0 ? '+' : ''}${d.cred} CRED` : '',
+                d.belle ? `${d.belle > 0 ? '+' : ''}${d.belle} BELLE` : '', d.energy ? `${d.energy > 0 ? '+' : ''}${d.energy} ENERGY` : ''].filter(Boolean).join('  ');
+  if (who && bits) floatCost(who, label || bits);
+  save(); render();
+}
+
+/* ---------- the lights ---------- */
+function ddLights(){
+  let el = sceneEl.querySelector(':scope > .ddLights');
+  if (!dettyOn()){ el?.remove(); return; }
+  const W = Math.round(sceneW());
+  if (el && el.dataset.w === String(W)) return;
+  if (!el){ el = document.createElement('div'); el.className = 'ddLights'; sceneEl.appendChild(el); }
+  el.dataset.w = String(W);
+  const n = Math.max(2, Math.round(W / 150)), w = W / n, sag = 13;
+  let wire = '', bulbs = '', k = 0;
+  for (let i = 0; i < n; i++){
+    const x0 = i * w, x1 = x0 + w, cx = x0 + w / 2, cy = 1 + sag * 2;
+    wire += `<path d="M${x0.toFixed(1)} 1 Q${cx.toFixed(1)} ${cy} ${x1.toFixed(1)} 1" stroke="#2b2b2b" stroke-width="1" fill="none"/>`;
+    const m = Math.max(5, Math.round(w / 13));
+    for (let j = 1; j < m; j++){
+      const t = j / m, x = (1 - t) ** 2 * x0 + 2 * (1 - t) * t * cx + t * t * x1, y = (1 - t) ** 2 * 1 + 2 * (1 - t) * t * cy + t * t * 1;
+      const c = DD_COLS[k % DD_COLS.length];
+      bulbs += `<g class="xb" style="color:${c};animation-delay:${-((k * 7) % 5) * .26}s"><rect x="${(x - 1).toFixed(1)}" y="${(y - .4).toFixed(1)}" width="2" height="2" fill="#3a3a3a"/>`
+        + `<ellipse cx="${x.toFixed(1)}" cy="${(y + 3.2).toFixed(1)}" rx="2.1" ry="2.9" fill="currentColor"/></g>`;
+      k++;
+    }
+  }
+  el.innerHTML = `<svg viewBox="0 0 ${W} 34" width="${W}" height="34" aria-hidden="true">${wire}${bulbs}</svg>`;
+}
+
+/* ---------- fireworks and bangers ---------- */
+function ddFirework(xp, yp, big){
+  if (calm() || !dettyOn()) return;
+  const W = sceneW(), f = document.createElement('div');
+  f.className = 'ddFw' + (big ? ' big' : '');
+  f.style.left = Math.round(xp != null ? xp : W * (.08 + Math.random() * .84)) + 'px';
+  f.style.top = Math.round(yp != null ? yp : 14 + Math.random() * 46) + 'px';
+  const n = isLite() ? 9 : big ? 18 : 13, c1 = pickOf(DD_COLS), c2 = pickOf(DD_COLS);
+  f.innerHTML = Array.from({ length: n }, (_, i) => `<i style="--a:${Math.round(i * 360 / n)}deg;background:${i % 2 ? c1 : c2}"></i>`).join('') + '<b></b>';
+  sceneEl.prepend(f);                                            // first child: behind the towers and shops
+  setTimeout(() => f.remove(), 1700);
+}
+function ddSkyLoop(){
+  const dark = sceneEl.matches('.tod-night, .tod-dusk');
+  if (dettyOn() && !document.hidden && !calm()){
+    ddFirework();
+    if (dark && !isLite() && Math.random() < .4) setTimeout(() => ddFirework(), 260);
+  }
+  setTimeout(ddSkyLoop, (dark ? 3500 + Math.random() * 5000 : 14000 + Math.random() * 12000) * (isLite() ? 1.6 : 1));
+}
+
+/* ---------- Santa hat on YOUR corper (inside his own svg, like the umbrella) ---------- */
+var DD_HAT = `<path d="M12.6 14.4 Q13.6 3.6 23.6 2.4 Q32.4 2.6 37 9 L34.6 12.4 Q31.4 8.4 28.6 9.2 Q32 11.4 33.4 14.4Z" fill="#d62828"/>
+  <path d="M15 12.8 Q17 6 23.4 4.6" stroke="#ff6b6b" stroke-width="1" fill="none" opacity=".7"/>
+  <rect x="11.4" y="12.4" width="23.2" height="4.4" rx="2.2" fill="#fbfbf7"/><circle cx="36.8" cy="10.4" r="2.5" fill="#fbfbf7"/>`;
+function ddHatTick(){
+  const want = dettyOn() && youFig && youFig.isConnected ? youFig : null;
+  sceneEl.querySelectorAll(':scope > .corper > .ddHat').forEach(h => { if (h.parentNode !== want) h.remove(); });
+  if (want && !want.querySelector(':scope > .ddHat')){
+    const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    g.setAttribute('class', 'ddHat');
+    g.innerHTML = DD_HAT;
+    want.insertBefore(g, want.querySelector(':scope > .kitUmb'));   // the umbrella stays last (aimPointer looks for it there)
+  }
+}
+
+/* ---------- OWAMBE ---------- */
+var OWB_FIRST = 70000, OWB_EVERY = [150000, 210000], OWB_WAIT = 9000, OWB_SPRAY = 1000, OWB_BACK = 3000;
+/* each street its own party: aso-ebi colour, gele, the celebrant on the banner */
+var OWB_LOOKS = [
+  { aso: '#c2185b', gele: '#f2c200', who: 'MAMA TUNDE @60' },         // Allen Avenue
+  { aso: '#1e3a8a', gele: '#cfd6de', who: 'CHIEF ADEWALE @70' },      // Broad Street
+  { aso: '#0f766e', gele: '#f59e0b', who: "TOBI & ADA'S WEDDING" },   // Admiralty Way
+  { aso: '#6d28d9', gele: '#22c55e', who: "ALHAJI'S NAMING" },        // Computer Village
+  { aso: '#b91c1c', gele: '#fde047', who: 'BABA LANRE @50' },         // Ojuelegba
+];
+var ddParty = null;
+function owbCanopy(L){
+  const val = Array.from({ length: 13 }, (_, i) => `<path d="M${4 + i * 10.6} 23 q5.3 7 10.6 0" fill="${i % 2 ? L.gele : L.aso}"/>`).join('');
+  return `<svg viewBox="0 0 146 84" aria-hidden="true" overflow="visible">
+    <ellipse cx="73" cy="82.6" rx="70" ry="2" fill="rgba(0,0,0,.18)"/>
+    ${[8, 50, 96, 138].map(x => `<rect x="${x - .9}" y="22" width="1.8" height="60" fill="#8d939a"/>`).join('')}
+    <path d="M2 23 L20 7 L73 1.4 L126 7 L144 23Z" fill="#fbfbf7"/><path d="M20 7 L30 23 M73 1.4 V23 M126 7 L116 23" stroke="#e3e1d8" stroke-width="1"/>
+    <rect x="2" y="21.4" width="142" height="2.4" fill="${L.gele}"/>
+    ${val}
+    <rect x="34" y="31" width="78" height="9.4" rx="1.6" fill="${L.aso}"/>
+    <text x="73" y="38" text-anchor="middle" font-size="6.4" font-weight="900" font-family="system-ui,sans-serif" fill="#fff" letter-spacing=".3">${L.who}</text>
+    <g class="owbBal" style="transform-origin:8px 34px"><path d="M8 34 q-2 -6 0 -10" stroke="#555" stroke-width=".5" fill="none"/><circle cx="6" cy="22" r="4" fill="${L.aso}"/><circle cx="11" cy="23.4" r="3.6" fill="${L.gele}"/></g>
+    <g class="owbBal" style="transform-origin:138px 34px;animation-delay:-.6s"><path d="M138 34 q2 -6 0 -10" stroke="#555" stroke-width=".5" fill="none"/><circle cx="140" cy="22" r="4" fill="${L.gele}"/><circle cx="135" cy="23.4" r="3.6" fill="${L.aso}"/></g>
+    <rect x="100" y="64" width="16" height="12" rx="2" fill="#1e6fd9"/><rect x="99" y="62" width="18" height="3.4" rx="1.4" fill="#f4f4f2"/>
+    <rect x="118" y="66" width="14" height="10" rx="2" fill="#c1272d"/><rect x="117" y="64.4" width="16" height="3" rx="1.4" fill="#f4f4f2"/>
+    <path d="M100 76 h32" stroke="rgba(0,0,0,.2)" stroke-width="1"/>
+    <ellipse cx="108" cy="61.6" rx="5" ry="1.6" fill="#e2611b"/><ellipse cx="108" cy="61" rx="3.8" ry="1.2" fill="#f08a3e"/>
+  </svg>`;
+}
+/* an aunty in aso-ebi: buba and iro, and the gele, the bigger the better */
+function owbAunty(L, skin, man){
+  if (man) return `<svg viewBox="0 0 40 80" aria-hidden="true">
+    <ellipse cx="20" cy="79" rx="10" ry="1.4" fill="rgba(0,0,0,.2)"/>
+    <rect x="14" y="56" width="5" height="21" rx="1.4" fill="${shadeOf(L.aso, .7)}"/><rect x="21" y="56" width="5" height="21" rx="1.4" fill="${shadeOf(L.aso, .7)}"/>
+    <path d="M7 30 Q20 24 33 30 L36 64 Q20 68 4 64Z" fill="${L.aso}"/><path d="M14 30 Q20 40 26 30" fill="none" stroke="${L.gele}" stroke-width="1.4"/>
+    <g class="owbArmL"><path d="M8 32 Q2 22 4 12" stroke="${L.aso}" stroke-width="4.6" fill="none" stroke-linecap="round"/><circle cx="4" cy="11" r="2.2" fill="${skin}"/></g>
+    <g class="owbArmR"><path d="M32 32 Q38 22 36 12" stroke="${L.aso}" stroke-width="4.6" fill="none" stroke-linecap="round"/><circle cx="36" cy="11" r="2.2" fill="${skin}"/></g>
+    <rect x="17.6" y="21" width="4.8" height="5" fill="${skin}"/><circle cx="20" cy="16" r="6.6" fill="${skin}"/>
+    <path d="M13.4 13 Q13 4.6 21 5 Q27.6 5.6 27 11.4 L26.6 12.4 Q20 10.4 13.4 13Z" fill="${L.gele}" transform="rotate(-10 20 10)"/>
+    ${faceOf(20, 16, 6.6)}<path d="M17.4 19.4 q2.6 2 5.2 0" stroke="#1d1812" stroke-width=".9" fill="none"/></svg>`;
+  return `<svg viewBox="0 0 40 80" aria-hidden="true">
+    <ellipse cx="20" cy="79" rx="10" ry="1.4" fill="rgba(0,0,0,.2)"/>
+    <path d="M10 48 Q20 46 30 48 L32 77 H8Z" fill="${L.aso}"/><path d="M9 56 h22 M8.6 66 h22.8" stroke="${L.gele}" stroke-width="1.1" opacity=".8"/>
+    <path d="M10 28 Q20 24 30 28 L31 50 Q20 52 9 50Z" fill="${L.aso}"/><path d="M15 28 Q20 33 25 28" fill="none" stroke="${L.gele}" stroke-width="1.2"/>
+    <g class="owbArmL"><path d="M10 30 Q3 22 5 12" stroke="${L.aso}" stroke-width="4.2" fill="none" stroke-linecap="round"/><circle cx="5" cy="11" r="2.1" fill="${skin}"/></g>
+    <g class="owbArmR"><path d="M30 30 Q37 22 35 12" stroke="${L.aso}" stroke-width="4.2" fill="none" stroke-linecap="round"/><circle cx="35" cy="11" r="2.1" fill="${skin}"/>
+      <path d="M33 9 l5 -3 M34 8 l4 -5" stroke="#f2e6c8" stroke-width="2.2" stroke-linecap="round"/></g>
+    <rect x="17.8" y="20" width="4.4" height="5" fill="${skin}"/><circle cx="20" cy="16" r="6.2" fill="${skin}"/>
+    <path d="M10 13 Q8 1 20 -2 Q33 1 30 13 Q26 6 20 7.4 Q14 6 10 13Z" fill="${L.gele}"/>
+    <path d="M9 12 Q2 6 6 -1 Q12 4 13 10Z M31 12 Q38 6 34 -1 Q28 4 27 10Z" fill="${shadeOf(L.gele, .85)}"/>
+    <path d="M12 9 Q20 3 28 9" stroke="${shadeOf(L.gele, .7)}" stroke-width=".8" fill="none"/>
+    ${faceOf(20, 16, 6.2)}<path d="M17.6 19.2 q2.4 1.8 4.8 0" stroke="#7a1f2b" stroke-width=".9" fill="none"/>
+    <circle cx="14" cy="17.6" r=".9" fill="#f2c200"/><circle cx="26" cy="17.6" r=".9" fill="#f2c200"/></svg>`;
+}
+var OWB_SPK = `<svg viewBox="0 0 22 46" aria-hidden="true"><rect x="1" y="2" width="20" height="42" rx="2" fill="#1a1a1a"/>
+  <g class="owbCone"><circle cx="11" cy="13" r="6.4" fill="#333"/><circle cx="11" cy="13" r="2.4" fill="#555"/></g>
+  <g class="owbCone" style="animation-delay:-.12s"><circle cx="11" cy="32" r="8" fill="#333"/><circle cx="11" cy="32" r="3" fill="#555"/></g>
+  <rect x="1" y="43" width="20" height="2.4" fill="#0d0d0d"/></svg>`;
+function owbDue(ms){ setTimeout(owbTry, ms ?? OWB_EVERY[0] + Math.random() * (OWB_EVERY[1] - OWB_EVERY[0])); }
+function owbTry(){
+  if (calm()) return;
+  if (!dettyOn()) return owbDue(60000);
+  if (!ddFree()) return owbDue(5000);
+  startOwambe();
+  owbDue();
+}
+function startOwambe(){
+  const W = sceneW(), L = OWB_LOOKS[ddN()] || OWB_LOOKS[0];
+  const x = Math.round(Math.max(6, Math.min(W - 156, W * .56)));
+  const tent = document.createElement('div');
+  tent.className = 'pickup ddParty';                              // 'pickup': the checkpoint, the danfo and Odogwu wait their turn
+  tent.style.left = x + 'px';
+  tent.innerHTML = owbCanopy(L);
+  const spk = document.createElement('div'); spk.className = 'ddSpk'; spk.innerHTML = OWB_SPK; spk.style.left = (x - 20) + 'px';
+  const skins = ['#5c3317', '#8d5524', '#3a2416', '#6b4423'];
+  const dancers = [[.16, false], [.42, true], [.66, false]].map(([f, man], i) => {
+    const d = document.createElement('div');
+    d.className = 'ddDancer';
+    d.style.left = Math.round(x + 146 * f - 6) + 'px';
+    d.style.animationDelay = (-i * .23) + 's';
+    d.innerHTML = owbAunty(L, skins[(i + ddN()) % skins.length], man);
+    return d;
+  });
+  [tent, spk, ...dancers].forEach(e => sceneEl.appendChild(e));
+  requestAnimationFrame(() => [tent, spk, ...dancers].forEach(e => e.classList.add('on')));
+  ddParty = { tent, spk, dancers, L, x, notes: setInterval(() => owbMusicNote(spk), 650) };
+  sfx('honk');
+  if (shoutSign) shoutSign(['OWAMBE DEY!', L.aso, '#ffffff', adSub(L.who)]);
+  setTimeout(() => { if (ddParty && ddParty.tent === tent) openOwambe(); }, 900);
+}
+function owbMusicNote(spk){
+  if (!spk.isConnected || document.hidden || isLite()) return;
+  const n = document.createElement('i');
+  n.className = 'ddNoteMus';
+  n.textContent = Math.random() < .5 ? '♪' : '♫';
+  n.style.left = (parseFloat(spk.style.left) + 6 + Math.random() * 10) + 'px';
+  sceneEl.appendChild(n);
+  setTimeout(() => n.remove(), 1800);
+}
+function openOwambe(){
+  const p = ddParty, box = sceneEl.sceneRect();
+  const tag = document.createElement('div');
+  tag.className = 'walletTag choose ddTag owbTag';
+  tag.style.setProperty('--owb', p.L.aso);
+  tag.innerHTML = `<span class="chkLine">“Owambe! Come in, corper!”</span>`
+    + `<span class="lvRow"><button class="owbSpray" type="button">Spray ${naira(OWB_SPRAY)}</button><button class="owbChop" type="button">Chop jollof</button></span>`
+    + `<span class="hgPat"><i></i></span>`;
+  tag.style.bottom = '100px';
+  sceneEl.appendChild(tag);
+  pinInside(tag, box, p.x + 73);
+  p.tag = tag;
+  tag.querySelector('.hgPat i').animate([{ transform: 'scaleX(1)' }, { transform: 'scaleX(0)' }], { duration: OWB_WAIT, easing: 'linear', fill: 'forwards' });
+  p.timer = setTimeout(() => owbResolve('pass'), OWB_WAIT);
+}
+function owbSay(line){
+  const p = ddParty; if (!p || !p.tag || !p.tag.isConnected) return;
+  p.tag.innerHTML = `<span class="chkLine">“${line}”</span>`;
+  p.tag.classList.remove('pop'); void p.tag.offsetWidth; p.tag.classList.add('pop');
+  pinInside(p.tag, sceneEl.sceneRect(), p.x + 73);          // the new line is wider: keep it on screen
+}
+function owbRain(atX, n, from = 92){
+  for (let i = 0; i < n; i++) setTimeout(() => {
+    const e = document.createElement('i');
+    e.className = 'ddCash';
+    e.style.left = Math.round(atX - 14 + Math.random() * 28) + 'px';
+    e.style.bottom = from + 'px';
+    e.style.setProperty('--dx', Math.round(-16 + Math.random() * 32) + 'px');
+    e.style.setProperty('--r', Math.round(-300 + Math.random() * 600) + 'deg');
+    sceneEl.appendChild(e);
+    setTimeout(() => e.remove(), 1500);
+  }, i * 90);
+}
+function owbResolve(how){
+  const p = ddParty; if (!p || p.busy) return;
+  p.busy = true;
+  clearTimeout(p.timer);
+  hintUsed();
+  const me = youFig && youFig.isConnected ? youFig : p.tent;
+  let hold = 2600;
+  if (how === 'spray'){
+    s.money -= OWB_SPRAY;
+    p.dancers.forEach(d => { d.classList.add('cheer'); owbRain(parseFloat(d.style.left) + 20, 4, 88); });
+    ddFirework(p.x + 73, 18, true);
+    sfx('kaching');
+    track('owambeSpray');
+    if (Math.random() < .25){
+      owbSay('Celebrant don spray you back!');
+      setTimeout(() => { owbRain(me === p.tent ? p.x + 30 : figX(me, sceneEl.sceneRect()), 9, 96); ddPay({ money: OWB_BACK, cred: 4, belle: 10 }, me); sfx('kaching'); }, 700);
+      tell(`You sprayed ${naira(OWB_SPRAY)} and the celebrant sprayed YOU back ${naira(OWB_BACK)}! +4 credibility, +10 belle`);
+      if (shoutSign) shoutSign(['CELEBRANT DON SPRAY YOU!', '#c9a227', '#1d1a10', adSub(`+${naira(OWB_BACK)}`)]);
+      track('sprayback');
+      hold = 3400;
+    } else {
+      owbSay('Ehen! Correct corper! Take your pack.');
+      ddPay({ cred: 4, belle: 10 }, me, `-${naira(OWB_SPRAY)}  +4 CRED  +10 BELLE`);
+      tell(`You sprayed ${naira(OWB_SPRAY)} for ${p.L.who}. Aunty give you takeaway pack. +4 credibility, +10 belle`);
+    }
+  } else if (how === 'chop'){
+    if (Math.random() < .65){
+      owbSay('Party jollof! Chop well!');
+      ddPay({ belle: 25, energy: 4 }, me);
+      tell('You chop party jollof with plantain and turkey. Nobody ask who invite you. +25 belle, +4 energy');
+      track('jollof');
+    } else {
+      owbSay('Who invite you?! Comot!');
+      ddPay({ cred: -4, energy: -5 }, me);
+      tell('The bouncer catch you for gate! "Who invite you?" -4 credibility, -5 energy');
+      if (shoutSign) shoutSign(['GATECRASHER DON CATCH!', '#a8302c', '#ffffff', adSub('-4 CRED')]);
+    }
+  } else {
+    owbSay('Corper, you dey pass us? Next time!');
+    hold = 1400;
+  }
+  save(); render();
+  setTimeout(endOwambe, hold + 2400);
+}
+function endOwambe(){
+  const p = ddParty; ddParty = null;
+  if (!p) return;
+  clearInterval(p.notes);
+  p.tag?.remove();
+  [p.tent, p.spk, ...p.dancers].forEach(e => { e.classList.remove('on'); setTimeout(() => e.remove(), 500); });
+}
+
+/* ---------- JAPA cars ---------- */
+var JAPA_GIFTS = [
+  { w: 22, t: 'Him generator! You sell am.', d: { money: 3000 } },
+  { w: 22, t: 'Him standing fan and pot.', d: { money: 1500 } },
+  { w: 20, t: '"Serve well, my pikin." Him blessing.', d: { cred: 3 } },
+  { w: 18, t: 'Him leftover rice and stew.', d: { belle: 20 } },
+  { w: 8,  t: 'Him landlord wahala don land your head!', d: { money: -500 } },
+  { w: 10, t: 'Him whole Christmas hamper!', d: { money: 2000, belle: 15 } },
+];
+function japaSvg(body){
+  const dk = shadeOf(body, .72);
+  return `<svg viewBox="0 0 128 64" aria-hidden="true" overflow="visible">
+    <ellipse cx="64" cy="62.4" rx="58" ry="2" fill="rgba(0,0,0,.2)"/>
+    <rect x="22" y="15" width="78" height="2.2" rx="1" fill="#3a3a3a"/><path d="M28 17 v4 M94 17 v4" stroke="#3a3a3a" stroke-width="1.6"/>
+    <rect x="26" y="1" width="22" height="14" rx="2" fill="#c1272d"/><path d="M33 1 v-3 h8 v3" stroke="#222" stroke-width="1.4" fill="none"/><path d="M26 7 h22" stroke="#8e1b20" stroke-width="1"/>
+    <rect x="50" y="-1" width="24" height="16" rx="2" fill="#1e3a8a"/><path d="M58 -1 v-3 h8 v3" stroke="#222" stroke-width="1.4" fill="none"/><path d="M62 -1 v16" stroke="#142a66" stroke-width="1"/>
+    <rect x="76" y="4" width="18" height="11" rx="2" fill="#2f8f5b"/><path d="M82 4 v-2.6 h6 v2.6" stroke="#222" stroke-width="1.2" fill="none"/>
+    <rect x="42" y="2" width="50" height="1.2" fill="#d4a017" transform="rotate(-4 64 3)"/>
+    <path d="M14 34 L28 19 H96 L112 34 L122 38 V50 H6 V38Z" fill="${body}"/>
+    <path d="M31 22 H58 V34 H22Z" fill="#33475b"/><path d="M62 22 H92 L104 34 H62Z" fill="#33475b"/>
+    <path d="M6 44 H122" stroke="${dk}" stroke-width="1.4"/><rect x="116" y="38" width="6" height="4" rx="1" fill="#fff3c4"/><rect x="6" y="38" width="5" height="4" rx="1" fill="#e0452b"/>
+    <rect x="44" y="38.4" width="40" height="7" rx="1.4" fill="#fbfbf7"/>
+    <text x="64" y="44" text-anchor="middle" font-size="5.6" font-weight="900" font-family="system-ui,sans-serif" fill="#1e3a8a" letter-spacing=".4">✈ JAPA · MMA2</text>
+    <g class="wheel"><circle cx="30" cy="51" r="9" fill="${TYRE}"/><circle cx="30" cy="51" r="3.8" fill="${RIM}"/><path d="M30 47.4 v7.2 M26.4 51 h7.2" stroke="#6f757b" stroke-width="1"/></g>
+    <g class="wheel"><circle cx="98" cy="51" r="9" fill="${TYRE}"/><circle cx="98" cy="51" r="3.8" fill="${RIM}"/><path d="M98 47.4 v7.2 M94.4 51 h7.2" stroke="#6f757b" stroke-width="1"/></g>
+    <g class="japaWave"><path d="M100 26 q6 -4 8 -12" stroke="#5c3317" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>
+  </svg>`;
+}
+var JAPA_FIRST = 40000;
+function japaDue(ms){
+  const lekki = ddN() === 2;
+  setTimeout(japaTry, ms ?? (lekki ? 60000 + Math.random() * 30000 : 140000 + Math.random() * 60000));
+}
+function japaTry(){
+  if (calm()) return;
+  if (!dettyOn()) return japaDue(60000);
+  if (!s || document.hidden || sceneEl.querySelector('.vehicle.ablaze, .convoy, .goat, .japaCar')) return japaDue(6000);
+  sendJapa();
+  japaDue();
+}
+function sendJapa(){
+  const w = 124, speed = 6.6 + Math.random();
+  const el = document.createElement('div');
+  el.className = 'vehicle passer japaCar';
+  el.style.cssText = `width:${w}px;bottom:34px;animation-duration:${speed * TS}s;animation-iteration-count:1;animation-name:driveIn;--lead:${w}px`;
+  el.innerHTML = japaSvg(pickOf(['#e8e8e4', '#2b2b2b', '#8a8f96', '#7a1f2b', '#1e3a8a'])) + `<i class="tapTag ddJapaTag">JAPA! Tap am</i>`;
+  sceneEl.appendChild(el);
+  el.addEventListener('animationend', e => { if (e.target === el) el.remove(); });
+  setTimeout(() => el.remove(), speed * TS * 1000 + 15000);
+}
+function japaTap(el){
+  if (!s || el.dataset.got) return;
+  el.dataset.got = '1';
+  hintUsed();
+  el.querySelector('.ddJapaTag')?.remove();
+  let r = Math.random() * JAPA_GIFTS.reduce((a, g) => a + g.w, 0), g = JAPA_GIFTS[0];
+  for (const x of JAPA_GIFTS){ r -= x.w; if (r <= 0){ g = x; break; } }
+  const say = document.createElement('i');
+  say.className = 'ddSay';
+  say.textContent = g.d.money < 0 ? 'Bye o! Na you go pay am!' : 'I don japa! Take am!';
+  el.appendChild(say);
+  ddPay(g.d, el);
+  tell(`Japa uncle dey go airport: ${g.t}`);
+  sfx(g.d.money < 0 ? 'honk' : 'kaching');
+  track('japa');
+}
+
+/* ---------- Father Christmas on an okada, and the daily Christmas box ---------- */
+var BOX_KEY = 'otondo:xmasBox';
+function boxOpenedToday(){ try { return localStorage.getItem(BOX_KEY) === lagosDay(); } catch { return false; } }
+var SANTA_SVG = `<svg viewBox="0 0 64 54" aria-hidden="true" overflow="visible">
+  <ellipse cx="32" cy="52.6" rx="28" ry="1.6" fill="rgba(0,0,0,.2)"/>
+  <path d="M10 40 L22 32 H44 L54 40" stroke="#2b2b2b" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M20 34 h26 l4 6 h-34z" fill="#c1272d"/><path d="M44 30 l6 -6" stroke="#2b2b2b" stroke-width="2.2" stroke-linecap="round"/>
+  <g class="wheel"><circle cx="12" cy="44" r="7.4" fill="${TYRE}"/><circle cx="12" cy="44" r="2.8" fill="${RIM}"/></g>
+  <g class="wheel"><circle cx="52" cy="44" r="7.4" fill="${TYRE}"/><circle cx="52" cy="44" r="2.8" fill="${RIM}"/></g>
+  <path d="M6 30 q-4 -12 6 -14 q12 2 8 16z" fill="#8a5a2b"/><path d="M8 22 q6 -2 10 2" stroke="#6b4423" stroke-width="1" fill="none"/>
+  <path d="M28 33 L26 20 Q32 14 38 20 L38 33Z" fill="#d62828"/><rect x="25.6" y="25" width="12.8" height="2.4" fill="#2b2b2b"/><rect x="30.6" y="24.6" width="3" height="3.2" fill="#f2c200"/>
+  <path d="M37 22 Q44 22 47 26" stroke="#d62828" stroke-width="3.2" fill="none" stroke-linecap="round"/><circle cx="47.4" cy="26.4" r="1.8" fill="#fbfbf7"/>
+  <path d="M30 33 v10 M36 33 v10" stroke="#d62828" stroke-width="3.4" stroke-linecap="round"/><path d="M28 44 h4 M34 44 h4" stroke="#1d1d1d" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="32" cy="14" r="5.4" fill="#8d5524"/>
+  <path d="M27 15 Q32 26 37 15 Q35 19 32 19 Q29 19 27 15Z" fill="#fbfbf7"/><path d="M29.6 15.6 q2.4 -1.2 4.8 0" stroke="#fbfbf7" stroke-width="1.4" stroke-linecap="round"/>
+  <path d="M26.6 11.6 Q27.4 3 34 3.4 Q39.4 4.6 41 9 L39 11 Q36.6 7.6 34.4 8.4 Q37 9.6 37.6 11.6Z" fill="#d62828"/><rect x="26" y="10.4" width="12.4" height="2.8" rx="1.4" fill="#fbfbf7"/><circle cx="40.6" cy="10" r="1.8" fill="#fbfbf7"/>
+  <circle cx="30.2" cy="13.2" r=".7" fill="#1d1812"/><circle cx="33.8" cy="13.2" r=".7" fill="#1d1812"/>
+</svg>`;
+var BOX_SVG = `<svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="23.2" rx="10" ry="1" fill="rgba(0,0,0,.25)"/>
+  <rect x="3" y="9" width="18" height="14" rx="1.4" fill="#d62828"/><rect x="2" y="6" width="20" height="4.4" rx="1.2" fill="#e63946"/>
+  <rect x="10.6" y="6" width="2.8" height="17" fill="#f2c200"/><rect x="2" y="7.4" width="20" height="1.6" fill="#f2c200" opacity=".0"/>
+  <path d="M12 6 Q6 0 5.4 4 Q5 6.4 12 6 Q19 6.4 18.6 4 Q18 0 12 6Z" fill="#f2c200"/></svg>`;
+var BOX_PRIZES = [
+  { w: 30, t: 'naira notes inside!', d: { money: 1500 } },
+  { w: 22, t: 'fat envelope! Who send am?', d: { money: 3000 } },
+  { w: 22, t: 'a Christmas card from your platoon.', d: { cred: 4 } },
+  { w: 18, t: 'chicken and fried rice!', d: { belle: 25, energy: 10 } },
+  { w: 8,  t: 'ODOGWU CHRISTMAS! Big money!', d: { money: 10000 }, big: true },
+];
+var santaAt = 0;
+function santaDue(ms){ setTimeout(santaTry, ms ?? 180000); }
+function santaTry(){
+  if (calm()) return;
+  if (!dettyOn() || boxOpenedToday()) return santaDue(300000);
+  if (!s || document.hidden || sceneEl.querySelector('.ddBox, .santaRide, .convoy, .goat')) return santaDue(8000);
+  sendSanta();
+  santaDue();
+}
+function sendSanta(){
+  const speed = 5.2, W = sceneW();
+  const el = document.createElement('div');
+  el.className = 'vehicle passer santaRide';
+  el.style.cssText = `width:62px;bottom:30px;animation-duration:${speed * TS}s;animation-iteration-count:1;animation-name:driveIn;--lead:62px`;
+  el.innerHTML = SANTA_SVG + `<i class="ddSay">Ho ho ho! Merry Christmas!</i>`;
+  sceneEl.appendChild(el);
+  el.addEventListener('animationend', e => { if (e.target === el) el.remove(); });
+  setTimeout(() => el.remove(), speed * TS * 1000 + 15000);
+  if (shoutSign) shoutSign(['FATHER CHRISTMAS DEY COME!', '#d62828', '#ffffff', adSub('CATCH THE BOX')]);
+  /* he drops it as he crosses the middle */
+  setTimeout(() => {
+    if (!el.isConnected) return;
+    const box = sceneEl.sceneRect(), r = el.sceneRect(), x = Math.max(20, Math.min(W - 20, r.left - box.left + r.width * .2));
+    ddDropBox(x);
+  }, (60 / 140 + .22) * speed * TS * 1000);
+}
+function ddDropBox(x){
+  const b = document.createElement('div');
+  b.className = 'ddBox';
+  b.style.left = Math.round(x) + 'px';
+  b.innerHTML = BOX_SVG + `<i class="tapTag ddBoxTag">Christmas box! Tap</i>`;
+  sceneEl.appendChild(b);
+  b._life = setTimeout(() => { b.classList.add('gone'); setTimeout(() => b.remove(), 500); }, 14000);
+}
+function openBox(b){
+  if (!s || b.dataset.got) return;
+  b.dataset.got = '1';
+  hintUsed();
+  clearTimeout(b._life);
+  try { localStorage.setItem(BOX_KEY, lagosDay()); } catch {}
+  let r = Math.random() * BOX_PRIZES.reduce((a, g) => a + g.w, 0), g = BOX_PRIZES[0];
+  for (const x of BOX_PRIZES){ r -= x.w; if (r <= 0){ g = x; break; } }
+  b.classList.add('open');
+  b.querySelector('.ddBoxTag')?.remove();
+  ddFirework(parseFloat(b.style.left), 40, true);
+  if (g.big) owbRain(parseFloat(b.style.left), 12, 40);
+  ddPay(g.d, b);
+  sfx('kaching');
+  tell(`Christmas box! ${g.t}`);
+  track('xmasbox');
+  if (g.big && shoutSign) shoutSign(['ODOGWU CHRISTMAS!', '#c9a227', '#1d1a10', adSub(`+${naira(g.d.money)}`)]);
+  setTimeout(() => popQuest(`<div class="hoorayBig" id="prizeH">🎁 Christmas box!</div>
+    <p>Father Christmas drop am for you: <b>${g.t}</b></p>
+    <p>${[g.d.money ? `<b>+${naira(g.d.money)}</b>` : '', g.d.cred ? `<b>+${g.d.cred} credibility</b>` : '', g.d.belle ? `<b>+${g.d.belle} belle</b>` : '', g.d.energy ? `<b>+${g.d.energy} energy</b>` : ''].filter(Boolean).join(', ')}</p>
+    <p style="font-size:13.5px">Come back tomorrow: Father Christmas go pass again with another box. 🎄</p>`,
+    `Father Christmas for okada drop Christmas box for me for Otondo 🎁 ${g.t} Come catch your own!`), 900);
+  setTimeout(() => { b.classList.add('gone'); setTimeout(() => b.remove(), 500); }, 2200);
+}
+
+/* ---------- December cards: their own album ---------- */
+var DD_CARDS = [
+  { id: 'dd_santa',    evt: 'xmasbox',     r: 'common',    ico: '🎅', name: 'Okada Father Christmas', line: 'Ho ho ho! Hold your box.',        hint: 'Open a Christmas box' },
+  { id: 'dd_jollof',   evt: 'jollof',      r: 'common',    ico: '🍛', name: 'Party Jollof',          line: 'Nobody ask who invite you.',      hint: 'Chop jollof at an owambe' },
+  { id: 'dd_aunty',    evt: 'owambeSpray', r: 'rare',      ico: '💃', name: 'Owambe Aunty',          line: 'Her gele pass the canopy.',       hint: 'Spray money at an owambe' },
+  { id: 'dd_japa',     evt: 'japa',        r: 'rare',      ico: '🧳', name: 'Japa Uncle',            line: 'I don japa! Take am!',            hint: 'Tap a japa car' },
+  { id: 'dd_sprayback',evt: 'sprayback',   r: 'legendary', ico: '🎉', name: 'Celebrant Spray Back',  line: 'Na you dem dey celebrate now.',   hint: 'Get sprayed back at an owambe' },
+];
+var DD_SET_BONUS = { cred: 15, money: 5000 };
+const ddHave = () => DD_CARDS.filter(c => cards[c.id]).length;
+function dettyTrack(evt){
+  if (!CARDS_ON || !dettyOn()) return;
+  DD_CARDS.filter(c => c.evt === evt).forEach(ddEarnCard);
+}
+function ddEarnCard(c){
+  if (!s || cards[c.id]) return;
+  cards[c.id] = lagosDay();
+  saveCards();
+  const pay = CARD_PAY[c.r];
+  if (pay.money) s.money += pay.money;
+  if (pay.cred) s.cred = (s.cred || 0) + pay.cred;
+  const n = ddHave(), full = n === DD_CARDS.length;
+  if (full && !cards.__ddset){ cards.__ddset = 1; saveCards(); s.money += DD_SET_BONUS.money; s.cred = (s.cred || 0) + DD_SET_BONUS.cred; }
+  save(); render();
+  sceneEl.querySelector('.cardDrop')?.remove();
+  const d = document.createElement('div');
+  d.className = 'cardDrop ddDrop ' + c.r;
+  d.innerHTML = `<span class="cdNew">🎄 DECEMBER CARD · ${n}/${DD_CARDS.length}</span>` + cardHtml(c, false);
+  d.style.pointerEvents = 'none';
+  sceneEl.appendChild(d);
+  setTimeout(() => d.isConnected && d.animate([{ opacity: 1 }, { opacity: 0, transform: 'translateY(-10px)' }], { duration: 400, fill: 'forwards' }).finished.then(() => d.remove()), 3200);
+  const prize = [pay.money ? `+${naira(pay.money)}` : '', pay.cred ? `+${pay.cred} cred` : ''].filter(Boolean).join(' ');
+  tell(`New December card: ${c.name}! ${prize}${full ? ` — ALL ${DD_CARDS.length} DECEMBER CARDS! +${naira(DD_SET_BONUS.money)} +${DD_SET_BONUS.cred} cred` : ''}`);
+  if (c.r === 'legendary' || full) setTimeout(() => popQuest(full
+    ? `<div class="hoorayBig" id="prizeH">🎄 All ${DD_CARDS.length} December cards!</div><p>You don collect the whole Detty December album. Set bonus: <b>+${naira(DD_SET_BONUS.money)}</b> and <b>+${DD_SET_BONUS.cred} credibility</b>.</p>`
+    : `<div class="hoorayBig" id="prizeH">✨ LEGENDARY DECEMBER CARD!</div><div style="width:130px;margin:6px auto 10px">${cardHtml(c, false)}</div><p><b>${c.name}</b>. +${naira(pay.money)} +${pay.cred} credibility.</p>`,
+    `I collect ${full ? `all ${DD_CARDS.length} Detty December cards` : `the LEGENDARY ${c.name} card`} for Otondo 🎄 Fit beat am?`), 900);
+}
+function ddCardsHtml(){
+  const n = ddHave();
+  return `<div class="ddAlbum"><h3>🎄 DETTY DECEMBER CARDS · ${n}/${DD_CARDS.length}</h3>
+    <p class="cbSub">Only till 6 January. Collect all ${DD_CARDS.length}: <b>+${naira(DD_SET_BONUS.money)} +${DD_SET_BONUS.cred} cred</b>.</p>
+    <div class="cbBar"><i style="width:${Math.round(n / DD_CARDS.length * 100)}%"></i></div>
+    <div class="cardsGrid">${DD_CARDS.map(c => cardHtml(c, !cards[c.id])).join('')}</div></div>`;
+}
+
+/* ---------- taps on December things (capture: before the street's own click handler) ---------- */
+sceneEl.addEventListener('click', e => {
+  const t = e.target;
+  if (t.closest('.owbTag')){
+    e.stopPropagation();
+    const b = t.closest('button');
+    if (b) owbResolve(b.classList.contains('owbSpray') ? 'spray' : 'chop');
+    return;
+  }
+  const j = t.closest('.japaCar');
+  if (j && t.closest('.ddJapaTag, svg')){ e.stopPropagation(); japaTap(j); return; }
+  const bx = t.closest('.ddBox');
+  if (bx){ e.stopPropagation(); openBox(bx); }
+}, true);
+
+/* ---------- the street signs and the welcome ---------- */
+var DD_SHOUTS = [
+  ['DETTY DECEMBER DON LAND!', '#c1272d', '#ffffff', 'NO DULL'],
+  ['MERRY CHRISTMAS, CORPER!', '#0a7a43', '#ffffff', 'ENJOY YOUR SERVICE'],
+  ['JAPA SEASON', '#1e3a8a', '#ffffff', 'AIRPORT ROAD DON BLOCK'],
+  ['DECEMBER PRICE DEY!', '#f2c200', '#1d1a10', 'DANFO DON CHANGE PRICE'],
+  ['OWAMBE EVERY WEEKEND', '#c2185b', '#ffffff', 'COME WITH YOUR ASO-EBI'],
+];
+var ddShoutN = 0;
+function ddShout(){
+  if (dettyOn() && shoutSign && !document.hidden && !spray && !ddParty){
+    const e = DD_SHOUTS[ddShoutN++ % DD_SHOUTS.length];
+    shoutSign([e[0], e[1], e[2], adSub(e[3])]);
+  }
+}
+function ddWelcome(){
+  if (!dettyOn() || !s) return;
+  try { if (localStorage.getItem('otondo:ddIntro')) return; localStorage.setItem('otondo:ddIntro', '1'); } catch { return; }
+  popQuest(`<div class="hoorayBig" id="prizeH">🎄 Detty December don land!</div>
+    <p>Lagos don light up till <b>6 January</b>:</p>
+    <p style="text-align:left;font-size:13.5px;line-height:1.5">🎉 <b>Owambe</b> on the street: spray the celebrant or chop jollof<br>
+    🧳 <b>Japa cars</b> to the airport: tap them, the uncle go dash you something<br>
+    🎅 <b>Father Christmas</b> for okada: one Christmas box every day<br>
+    💸 <b>December price</b> for danfo<br>
+    🃏 <b>5 December cards</b>: collect them all for a bonus</p>`,
+    `Detty December don land for Otondo 🎄 Owambe, japa, Father Christmas for okada. Come catch am!`);
+}
+
+/* ---------- start it all ---------- */
+if (DETTY_Q === 'on' || DETTY_Q === 'off') sceneEl.dataset.detty = DETTY_Q;
+ddLights();
+addEventListener('resize', () => setTimeout(ddLights, 200));
+setInterval(ddLights, 60000);                     // switches itself on at midnight Lagos on 1 Dec, off after 6 Jan
+setInterval(ddHatTick, 700);
+if (!calm()){
+  setTimeout(ddSkyLoop, 4000);
+  owbDue(OWB_FIRST);
+  japaDue(JAPA_FIRST);
+  santaDue(boxOpenedToday() ? 300000 : 25000);
+  setInterval(ddShout, 47000);
+}
+setTimeout(ddWelcome, 6000);
+/* ======================= end DETTY DECEMBER ======================= */
 </script>
 </body>
 </html>
