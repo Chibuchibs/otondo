@@ -1957,6 +1957,28 @@
   .warBox .wInvite{display:block;width:100%;border:0;border-radius:10px;padding:11px;font:800 14px system-ui,sans-serif;
     background:#0a7a43;color:#fff;cursor:pointer;box-shadow:0 2px 0 #075c32}
   .warBox .wInvite:active{transform:translateY(1px);box-shadow:none}
+  /* personal invites (2026-11-30) */
+  .inviteBox{background:linear-gradient(160deg,#0a7a43,#075c32);color:#fff;border-radius:14px;padding:14px 14px 12px;margin-bottom:14px;box-shadow:0 3px 12px rgba(0,0,0,.18)}
+  .inviteBox h3{margin:0;font-size:17px;letter-spacing:.04em}
+  .inviteBox .iLead{margin:4px 0 10px;font-size:13px;line-height:1.35;color:#e6f6ec}
+  .inviteBox .iLead b{color:#f2c200}
+  .inviteBox .iStats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 0 10px}
+  .inviteBox .iStats div{background:rgba(0,0,0,.22);border-radius:9px;padding:7px 4px;text-align:center}
+  .inviteBox .iStats b{display:block;font-size:19px;font-weight:900;color:#f2c200}
+  .inviteBox .iStats span{font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:#cfe9d9}
+  .inviteBox .iBar{height:7px;border-radius:4px;background:rgba(0,0,0,.28);overflow:hidden;margin:0 0 4px}
+  .inviteBox .iBar i{display:block;height:100%;background:linear-gradient(90deg,#f2c200,#ff7a00);border-radius:4px;transition:width .6s}
+  .inviteBox .iCap{margin:0 0 10px;font-size:11.5px;color:#cfe9d9}
+  .inviteBox .iRanks{display:flex;gap:6px;margin:0 0 10px;flex-wrap:wrap}
+  .inviteBox .iRanks span{font-size:11.5px;padding:4px 8px;border-radius:99px;background:rgba(0,0,0,.22);color:#cfe9d9}
+  .inviteBox .iRanks span.got{background:#f2c200;color:#1d1a10;font-weight:800}
+  .inviteBox .iGo{display:block;width:100%;border:0;border-radius:10px;padding:12px;font:900 15px system-ui,sans-serif;
+    background:#f2c200;color:#1d1a10;cursor:pointer;box-shadow:0 2px 0 #b38f00;animation:iPulse 1.8s ease-in-out infinite}
+  .inviteBox .iGo:active{transform:translateY(1px);box-shadow:none}
+  @keyframes iPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+  .inviteBox .iCode{margin:8px 0 0;font-size:11.5px;text-align:center;color:#cfe9d9}
+  .inviteBox .iCode b{letter-spacing:.12em;color:#fff}
+  .iNext{font-size:12.5px;color:#555}
   .warBox .wHow{margin:7px 0 0;font-size:11.5px;color:#bdb59a;text-align:center}
   .allTime{margin:4px 0 6px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
   .board th{text-align:left;font-size:10px;letter-spacing:.09em;text-transform:uppercase;
@@ -2234,6 +2256,7 @@
     </div>
 
     <div id="panelAwards" class="hidden">
+      <div class="inviteBox hidden" id="inviteBox"></div>
       <div class="cardsBox hidden" id="cardsBox"></div>
       <div class="prizeBox hidden" id="prizeBox"></div>
       <ul class="awards" id="awardList"></ul>
@@ -2366,7 +2389,7 @@
 <script type="module">
 import { newGame, doAction, canDo, unlocked, ACTIONS, phaseOf, nextUnlock, postingOdds, rivalOf,
          computePosting, CHOICES, GOAL, goalStatus,
-         shareText, MAX_DAY, STAT_MAX } from './game.js?v=20261130163046';
+         shareText, MAX_DAY, STAT_MAX } from './game.js?v=20261130171110';
 
 /* ---------- scene coordinates ----------
    The scene is scaled by a transform (see the stage), so a native
@@ -2397,11 +2420,12 @@ const TS = (document.getElementById('scene').offsetWidth || 375) / 375;
 const ALLAWEE_NOTE = 'Allawee ₦77,000 — e never enter.';
 import { initNet, joinCamp, syncPlayer, platoonBoard, recentChat, postChat,
          postSuggestion, reportMessage, awardBoard, myAwards, laughChat,
-         setPresence, campRoster, renameMe, setAvatar, online, prizeBoard, myPrize, platoonWar, claimPlatoonWin, logAd, savePushSub, campPulse } from './net.js?v=20261130163046';
-import { startMusic, stopMusic, musicOn, audioState, audioSupported, setRain, whenSilenced, wakeAudio, audible, say, sfx, BEAT, BAR } from './audio.js?v=20261130163046';
+         setPresence, campRoster, renameMe, setAvatar, online, prizeBoard, myPrize, platoonWar, claimPlatoonWin, logAd, savePushSub, campPulse,
+         myInvite, claimInvite, inviteRewards, hasToken } from './net.js?v=20261130171110';
+import { startMusic, stopMusic, musicOn, audioState, audioSupported, setRain, whenSilenced, wakeAudio, audible, say, sfx, BEAT, BAR } from './audio.js?v=20261130171110';
 import { playHoop, playPenalty, playQuiz, playRegister, playParade,
          playMami, playHustle, playManOWar, playSaed, playSocial,
-         playDodge, playSocialise, playRehearse } from './minigames.js?v=20261130163046';
+         playDodge, playSocialise, playRehearse } from './minigames.js?v=20261130171110';
 
 /* Every dance animation is expressed in beats, so the steps are on-tempo
    whether or not the sound is playing — and genuinely on the beat when it is. */
@@ -7203,7 +7227,7 @@ function popQuest(html, brag){
   $('prizePop').classList.remove('hidden');
   $('prizeClose').onclick = () => $('prizePop').classList.add('hidden');
   if (brag) $('questShare').onclick = async () => {
-    const url = 'https://otondo.ng/?r=quest';
+    const url = inviteUrl('quest', true);
     try { if (navigator.share){ await navigator.share({ text: brag, url }); return; } } catch (e){ if (e && e.name === 'AbortError') return; }
     try { await navigator.clipboard.writeText(`${brag} ${url}`); $('questShare').textContent = '✅ Copied. Send am!'; } catch { $('questShare').textContent = url; }
   };
@@ -8019,7 +8043,7 @@ function sprayTallyPop(sp){
   $('prizePop').classList.remove('hidden');
   $('prizeClose').onclick = () => $('prizePop').classList.add('hidden');
   $('sprayShare').onclick = async () => {
-    const text = `I packed ${naira(sp.total)} when Odogwu spray money for Otondo 💸 Come catch your own!`, url = 'https://otondo.ng/?r=spray';
+    const text = `I packed ${naira(sp.total)} when Odogwu spray money for Otondo 💸 Come catch your own!`, url = inviteUrl('spray', true);
     try { if (navigator.share){ await navigator.share({ text, url }); return; } } catch (e){ if (e && e.name === 'AbortError') return; }
     try { await navigator.clipboard.writeText(`${text} ${url}`); $('sprayShare').textContent = '✅ Copied. Send am!'; } catch { $('sprayShare').textContent = url; }
   };
@@ -9650,6 +9674,7 @@ function catchThief(run){
     floatCost(fig, `+₦${back.toLocaleString()}  +${THIEF_CATCH} CRED`);
     titleCheck();
     celebrate();
+    heroInvite('thief');
   }
 
   setTimeout(() => {
@@ -9860,6 +9885,7 @@ function douse(v){
   tell(`You put out the fire. Hero of the junction! +${FIRE_PER_TAP * 2 + pay} credibility`);
   if (shoutSign) shoutSign(['HERO OF THE JUNCTION!', '#0a7a43', '#ffffff', adSub(`+${FIRE_PER_TAP * 2 + pay} CRED · FIRE DON QUENCH`)]);
   celebrate();                                     // the last flame is out
+  heroInvite('fire');
   v.querySelectorAll('.flame, .fireSmoke').forEach(f => f.remove());
   v.querySelector('.tapTag')?.remove();
   v.classList.remove('ablaze');
@@ -11561,6 +11587,26 @@ try {
   if (ip >= 1 && ip <= 10) localStorage.setItem(INVITE_KEY, String(ip));
 } catch {}
 const invitedPlatoon = () => { try { const v = parseInt(localStorage.getItem(INVITE_KEY), 10); return v >= 1 && v <= 10 ? v : null; } catch { return null; } };
+/* A personal invite (?i=CODE, supabase/invites.sql, 2026-11-30). Kept only on
+   a device that has never played: an existing player opening a friend's link
+   is not a new recruit (the server refuses old players too). */
+const ICODE_KEY = 'otondo:inviteCode';
+try {
+  const ic = (new URLSearchParams(location.search).get('i') || '').replace(/[^a-zA-Z0-9]/g, '').slice(0, 8).toUpperCase();
+  if (ic && !localStorage.getItem('otondo:token')) localStorage.setItem(ICODE_KEY, ic);
+} catch {}
+/* My own code, cached so share links carry it from the first paint. */
+const MYCODE_KEY = 'otondo:myCode';
+var myCode = null;                  // var: share buttons can run before this line
+try { myCode = localStorage.getItem(MYCODE_KEY); } catch {}
+var inviteInfo = null;              // { code, friends, waiting, week_cred } from the server
+/* Every share link carries ?r= (where they came from) and my code, so ANY
+   brag that brings a friend counts as my invite. withPlatoon also drops the
+   friend straight into my platoon, for the invite buttons. */
+function inviteUrl(r, withPlatoon){
+  return `https://otondo.ng/?r=${r}` + (myCode ? `&i=${myCode}` : '') + (withPlatoon && s && s.platoon ? `&p=${s.platoon}` : '');
+}
+const INVITE_CRED = 10, INVITE_WEEK_CAP = 50, INVITE_STARTER = 2000;
 
 let s = null;
 const SAVE = 'otondo:v1';
@@ -11595,10 +11641,72 @@ async function ensureJoined(){
   pushPresence();
   mine = await myAwards();
   drawBadges();
+  invitesAfterJoin();
 }
+/* Invites, once the server knows who we are: claim the link we came on, learn
+   our own code, collect anything friends earned us since last time. */
+async function invitesAfterJoin(){
+  if (!hasToken()) return;
+  let code = null; try { code = localStorage.getItem(ICODE_KEY); } catch {}
+  if (code){
+    try { localStorage.removeItem(ICODE_KEY); } catch {}
+    const r = await claimInvite(code);
+    if (r && r.ok && s){
+      s.money = (s.money || 0) + INVITE_STARTER;
+      save(); render();
+      popQuest(`<div class="hoorayBig" id="prizeH">🤝 Welcome to the platoon!</div>
+        <p><b>${esc(r.by || 'Your guy')}</b> bring you come Otondo. Starter money <b>+${naira(INVITE_STARTER)}</b> don enter your pocket.</p>
+        <p>Reach <b>Day 3</b> and your guy go collect <b>+${INVITE_CRED} credibility</b> for the ₦10,000 board. No disgrace am!</p>`);
+    }
+  }
+  await refreshInvite();
+  collectInvites();
+}
+async function refreshInvite(){
+  const r = await myInvite();
+  if (!r || !r.code) return;
+  inviteInfo = r;
+  myCode = r.code;
+  try { localStorage.setItem(MYCODE_KEY, myCode); } catch {}
+  if (s){ s.invites = r.friends || 0; drawBadges(); }
+  drawInviteBox();
+}
+var collecting = false;
+async function collectInvites(){
+  if (collecting || !s || !hasToken()) return;
+  collecting = true;
+  try {
+    const r = await inviteRewards();
+    if (!r || !r.new) return;
+    const before = s.invites || 0;
+    s.invites = r.friends || before + r.new;
+    if (r.cred) s.cred = Math.min(999, (s.cred || 0) + r.cred);
+    save(); render(); drawBadges();
+    syncPlayer(s, { force: true });             // the server is holding the allowance for exactly this
+    const who = (r.names || []).slice(0, 3).map(esc).join(', ') + (r.new > 3 ? ` +${r.new - 3} more` : '');
+    const rank = INVITE_RANKS.filter(k => before < k.n && s.invites >= k.n).pop();
+    tell(`Your platoon dey grow! ${who} reach Day 3.${r.cred ? ` +${r.cred} credibility` : ''}`);
+    if (shoutSign) shoutSign(rank ? [rank.title.toUpperCase() + '!', '#8a4b2a', '#f6e7c8']
+      : ['YOUR PEOPLE DON LAND!', '#0a7a43', '#ffffff', adSub(r.cred ? `+${r.cred} CRED · INVITE` : 'INVITE')]);
+    sfx('kaching');
+    popQuest(`<div class="hoorayBig" id="prizeH">📣 ${rank ? `${rank.emoji} ${rank.title}!` : 'Your people don land!'}</div>
+      <p><b>${who}</b> don reach Day 3 from your link.${r.cred ? ` <b>+${r.cred} credibility</b> for the ₦10,000 board.` : ` You don hit this week's +${INVITE_WEEK_CAP} limit, but dem still count for your rank.`}</p>
+      ${rank ? `<p>You be <b>${rank.title}</b> now. Camp go see am for chat.</p>` : ''}
+      <p class="iNext">${s.invites} friend${s.invites === 1 ? '' : 's'} so far. ${nextRankLine()}</p>`,
+      `I don bring ${s.invites} people come Otondo 📣 Join my platoon make we top the board for ₦10,000 airtime!`);
+    refreshInvite();
+  } finally { collecting = false; }
+}
+/* Friends reach day 3 while we play: look again every two minutes, never in a hidden tab. */
+setInterval(() => { if (joined && !document.hidden) collectInvites(); }, 120000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && joined) collectInvites(); });
 
+const LASTNAME_KEY = 'otondo:lastName';
 function enterCamp(){
-  s = newGame(autoName());
+  /* One server row per device now (2026-11-30), so a new run keeps the name
+     the camp already knows you by instead of drawing a fresh "Fresh Otondo". */
+  let prev = null; try { prev = localStorage.getItem(LASTNAME_KEY); } catch {}
+  s = newGame(hasToken() && prev ? prev : autoName());
   const inv = invitedPlatoon();
   if (inv) s.platoon = inv;            // invited: straight into your friend's platoon
   save(); render();
@@ -11621,6 +11729,7 @@ function enterCamp(){
 }
 $('start').onclick = enterCamp;
 $('again').onclick = () => {
+  try { if (s && s.name) localStorage.setItem(LASTNAME_KEY, s.name); } catch {}
   s = null;
   mine = [];                       // last run's badges are not this run's
   drawBadges();
@@ -11719,7 +11828,7 @@ async function buildPostingImage(st){
 $('share').onclick = async () => {
   const btn = $('share'), label = btn.textContent;
   btn.disabled = true; btn.textContent = 'Preparing…';
-  const text = shareText(s) + ' https://otondo.ng';
+  const text = shareText(s) + ' ' + inviteUrl('posting', true);
   try {
     const blob = await buildPostingImage(s);
     const file = new File([blob], 'otondo-posting.png', { type: 'image/png' });
@@ -11914,7 +12023,7 @@ function cardTitle(){
   return 'LAGOS STREET SURVIVOR';
 }
 const cardText = () => `${s.name} don jump Mr. Pothole ${s.jumped || 0} times and fall inside ${s.fell || 0} times 😂`
-  + ` ${streak.days || 1}-${dayWord(streak.days || 1)} streak on Otondo. Can you beat me? https://otondo.ng/?r=card`;
+  + ` ${streak.days || 1}-${dayWord(streak.days || 1)} streak on Otondo. Can you beat me? ${inviteUrl('card', true)}`;
 
 async function buildCampCard(){
   const W = 1080, H = 1350, M = 70;
@@ -12933,6 +13042,7 @@ function tab(which){
   if (which === 'chat')   gateChat();
   if (which === 'awards') drawAwards();
   if (which === 'awards') drawCardsBox();
+  if (which === 'awards'){ drawInviteBox(); refreshInvite(); }
   if (which === 'board')  drawBoard();
   if (which === 'chat')   loadChat();
   if (which === 'chat')   seenChat();
@@ -13002,9 +13112,57 @@ async function drawWar(){
   const btn = $('warInvite');
   if (btn) btn.onclick = () => inviteToPlatoon(btn);
 }
+/* ---------- personal invites: the box on the Awards tab ---------- */
+function drawInviteBox(){
+  const box = $('inviteBox');
+  if (!box) return;
+  if (!s || !myCode){ box.classList.add('hidden'); return; }
+  const i = inviteInfo || { friends: s.invites || 0, waiting: 0, week_cred: 0 };
+  const wk = Math.min(INVITE_WEEK_CAP, i.week_cred || 0), n = i.friends || 0;
+  box.innerHTML = `<h3>📣 BRING YOUR PLATOON</h3>
+    <p class="iLead">Every friend wey start from your link and reach <b>Day 3</b> = <b>+${INVITE_CRED} credibility</b> for the ₦10,000 board. Them self go collect <b>${naira(INVITE_STARTER)}</b> starter money.</p>
+    <div class="iStats">
+      <div><b>${n}</b><span>Landed</span></div>
+      <div><b>${i.waiting || 0}</b><span>On the way</span></div>
+      <div><b>+${wk}</b><span>Cred this week</span></div>
+    </div>
+    <div class="iBar"><i style="width:${Math.round(wk / INVITE_WEEK_CAP * 100)}%"></i></div>
+    <p class="iCap">${wk >= INVITE_WEEK_CAP ? `Full! +${INVITE_WEEK_CAP} this week. More friends still count for your rank.` : `+${INVITE_WEEK_CAP - wk} more cred to collect this week`}</p>
+    <div class="iRanks">${INVITE_RANKS.map(k => `<span class="${n >= k.n ? 'got' : ''}">${k.emoji} ${k.title} · ${k.n}</span>`).join('')}</div>
+    <button class="iGo" type="button" id="inviteGo">📲 Invite your people</button>
+    <p class="iCode">Your code: <b>${esc(myCode)}</b></p>`;
+  box.classList.remove('hidden');
+  $('inviteGo').onclick = () => shareInvite($('inviteGo'));
+}
+const inviteText = () => `I dey Otondo, Lagos street dey hot 🔥 I don catch thief, quench fire. Join my platoon make we top the board for ₦10,000 airtime 👉`;
+async function shareInvite(btn, r = 'inv'){
+  if (!s) return;
+  const text = inviteText(), url = inviteUrl(r, true), label = btn ? btn.textContent : '';
+  track('invite');
+  try { if (navigator.share){ await navigator.share({ text, url }); return; } } catch (e){ if (e && e.name === 'AbortError') return; }
+  try { await navigator.clipboard.writeText(`${text} ${url}`); if (btn) btn.textContent = '✅ Link copied. Send am to your people!'; }
+  catch { if (btn) btn.textContent = url; }
+  if (btn) setTimeout(() => { if (btn.isConnected) btn.textContent = label; }, 3500);
+}
+/* Right after a whole fire or a caught thief, the player is proudest: offer
+   the invite then. Once a Lagos day, and only once they have a code. */
+const HEROINV_KEY = 'otondo:heroInvite';
+function heroInvite(kind){
+  if (!s || !myCode || (s.day || 1) < 2) return;
+  const today = new Date(Date.now() + 3600000).toISOString().slice(0, 10);   // Lagos is UTC+1
+  try { if (localStorage.getItem(HEROINV_KEY) === today) return; localStorage.setItem(HEROINV_KEY, today); } catch { return; }
+  const what = kind === 'fire' ? 'You quench fire for the whole junction!' : 'You catch thief, the whole street see am!';
+  setTimeout(() => {
+    popQuest(`<div class="hoorayBig" id="prizeH">${kind === 'fire' ? '🔥' : '🕵️'} Na you be the hero!</div>
+      <p>${what} Show your platoon.</p>
+      <p>Every friend wey reach <b>Day 3</b> from your link = <b>+${INVITE_CRED} credibility</b> for the ₦10,000 board.</p>`,
+      kind === 'fire' ? `I just quench fire for Lagos junction 🔥 Otondo hero! Join my platoon make we top the board for ₦10,000 airtime 👉`
+                      : `I just catch thief for Lagos street 🕵️ Otondo hero! Join my platoon make we top the board for ₦10,000 airtime 👉`);
+  }, 1800);
+}
 async function inviteToPlatoon(btn){
   if (!s) return;
-  const url = `https://otondo.ng/?p=${s.platoon}&r=pw`;
+  const url = inviteUrl('pw', true);
   const text = `I dey Platoon ${s.platoon} for Otondo ⚔️ Join my platoon make we win this week's Platoon War!`;
   try {
     if (navigator.share){ await navigator.share({ text, url }); return; }
@@ -13062,10 +13220,19 @@ const AWARDS = [
 const TITLES = [
   { key: 'thieves', n: 10, emoji: '🕵️', title: 'Thief Catcher' },
   { key: 'fires',   n: 10, emoji: '🚒', title: 'Fire Marshal' },
+  /* invites.sql (invite_title): friends who reached day 3 from your link.
+     Only the higher one is worn. */
+  { key: 'invites', n: 3,  emoji: '🎖️', title: 'Platoon Leader', upTo: 10 },
+  { key: 'invites', n: 10, emoji: '👑', title: 'Camp Commandant' },
 ];
-const titlesOf = st => st ? TITLES.filter(t => (st[t.key] || 0) >= t.n) : [];
+const INVITE_RANKS = TITLES.filter(t => t.key === 'invites');
+function nextRankLine(){
+  const n = (s && s.invites) || 0, nx = INVITE_RANKS.find(k => n < k.n);
+  return nx ? `${nx.n - n} more to become <b>${nx.emoji} ${nx.title}</b>.` : 'You don reach the top rank. Odogwu of recruitment!';
+}
+const titlesOf = st => st ? TITLES.filter(t => (st[t.key] || 0) >= t.n && !(t.upTo && (st[t.key] || 0) >= t.upTo)) : [];
 function titleCheck(){
-  const hit = TITLES.find(t => (s[t.key] || 0) === t.n);
+  const hit = TITLES.find(t => t.key !== 'invites' && (s[t.key] || 0) === t.n);   // invite ranks shout in collectInvites
   if (!hit) return;
   if (shoutSign) shoutSign([hit.title.toUpperCase() + '!', '#8a4b2a', '#f6e7c8']);
   drawBadges();

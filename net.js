@@ -2,7 +2,7 @@
    Every function is failure-tolerant on purpose: if Supabase is unset, slow,
    or down, the game must still be playable. Nothing here throws upward. */
 
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from './config.js?v=20261130163046';
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from './config.js?v=20261130171110';
 
 const TOKEN_KEY = 'otondo:token';
 let sb = null, token = null, channel = null;
@@ -117,6 +117,11 @@ export async function setAvatar(n) {
 
 export async function joinCamp(nickname, platoon, source) {
   if (!sb) return null;
+  /* Already a player on this device: keep the same row. Before 2026-11-30
+     every visit made a NEW row, so a returning player was a stranger to the
+     server (awards gone, twice on the prize board, an invited friend never
+     reaching day 3 on the row that was invited). */
+  if (token) return token;
   try {
     const { data, error } = await sb.rpc('join_camp',
       { p_nickname: nickname, p_platoon: platoon, p_source: source || null });
@@ -131,6 +136,7 @@ export async function joinCamp(nickname, platoon, source) {
    reach the network every 30s (or immediately when a run ends). */
 let lastSync = 0, pending = null, timer = null;
 let slimSync = false;   // see flush()
+let noPlatoonSync = false;   // database without invites.sql: sync_player has no p_platoon
 export function syncPlayer(s, { force = false } = {}) {
   if (!sb || !token) return;
   pending = s;
@@ -152,8 +158,16 @@ async function flush() {
      migration has no sync_player taking them; PostgREST says so with
      PGRST202, and from then on this session sends the older shape. */
   if (!slimSync){ args.p_thieves = s.thieves || 0; args.p_fires = s.fires || 0; }
+  /* The platoon (invites.sql): one row per device now, and each run draws a
+     new platoon. Same PGRST202 step-down as above, one shape at a time. */
+  if (!slimSync && !noPlatoonSync && s.platoon) args.p_platoon = s.platoon;
   try {
-    const { error } = await sb.rpc('sync_player', args);
+    let { error } = await sb.rpc('sync_player', args);
+    if (error && error.code === 'PGRST202' && 'p_platoon' in args){
+      noPlatoonSync = true;
+      delete args.p_platoon;
+      ({ error } = await sb.rpc('sync_player', args));
+    }
     if (error && error.code === 'PGRST202' && !slimSync){
       slimSync = true;
       delete args.p_thieves; delete args.p_fires;
@@ -372,4 +386,35 @@ export async function dropPushSub(endpoint) {
     if (error) throw error;
     return true;
   } catch (e) { console.warn('[otondo] push sub drop failed:', e.message); return false; }
+}
+
+/* ---- personal invites (supabase/invites.sql, 2026-11-30) ----
+   my_invite: { code, friends, waiting, week_cred }. claim_invite: { ok, by,
+   platoon } for a new player who came on a link. invite_rewards: { new, cred,
+   friends, names } paid once per friend who has really played. All return
+   null when they cannot ask; the game carries on without them. */
+export const hasToken = () => !!token;
+export async function myInvite() {
+  if (!sb || !token) return null;
+  try {
+    const { data, error } = await sb.rpc('my_invite', { p_token: token });
+    if (error) throw error;
+    return data;
+  } catch (e) { console.warn('[otondo] my invite failed:', e.message); return null; }
+}
+export async function claimInvite(code) {
+  if (!sb || !token) return null;
+  try {
+    const { data, error } = await sb.rpc('claim_invite', { p_token: token, p_code: code });
+    if (error) throw error;
+    return data;
+  } catch (e) { console.warn('[otondo] claim invite failed:', e.message); return null; }
+}
+export async function inviteRewards() {
+  if (!sb || !token) return null;
+  try {
+    const { data, error } = await sb.rpc('invite_rewards', { p_token: token });
+    if (error) throw error;
+    return data;
+  } catch (e) { console.warn('[otondo] invite rewards failed:', e.message); return null; }
 }
