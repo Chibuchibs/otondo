@@ -2,7 +2,7 @@
    Every function is failure-tolerant on purpose: if Supabase is unset, slow,
    or down, the game must still be playable. Nothing here throws upward. */
 
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from './config.js?v=20261204165520';
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from './config.js?v=20261204175827';
 
 const TOKEN_KEY = 'otondo:token';
 let sb = null, token = null, channel = null;
@@ -218,10 +218,15 @@ export async function campPulse() {
    five minutes and keyed by platoon so switching platoons refetches.
 
    These are not invented camp-mates and must never become invented ones. Every
-   row is a player who actually played, shown under the nickname they chose and
-   the avatar they picked for themselves. That is the whole point: a lone player
-   in an apparently empty camp is not alone, they are just out of step with
-   everyone else, and this is the honest way to say so.
+   row is a player who actually played, shown under the nickname they chose.
+   That is the whole point: a lone player in an apparently empty camp is not
+   alone, they are just out of step with everyone else.
+
+   One row per PERSON, not per session — the server dedupes by nickname,
+   because `players` rows are sessions and one corper held 10 of the 12 rows
+   in platoon 8. Avatar comes back null for everyone so far (nobody has picked
+   a face yet), so the caller falls back to a face derived from the nickname:
+   stable per person, and distinct enough that a platoon does not look cloned.
 
    Returns [] when Supabase is unreachable or mates.sql has not been run, so the
    caller can simply render nothing. */

@@ -1916,12 +1916,22 @@
   .matesH{margin:0 0 7px;font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--muted)}
   .matesRow{display:flex;gap:9px;overflow-x:auto;padding-bottom:5px;-webkit-overflow-scrolling:touch}
   .matesRow::-webkit-scrollbar{height:0}
-  .mate{flex:0 0 auto;width:58px;text-align:center}
+  .mate{flex:0 0 auto;width:70px;text-align:center}
   .fig{display:block;width:42px;height:99px;margin:0 auto}
   .fig svg{display:block;width:100%;height:100%}
-  .mate b{display:block;font-size:11px;line-height:1.25;margin-top:3px;
-    overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .mate em{display:block;font-size:10px;font-style:normal;color:var(--muted)}
+  /* Nicknames run to 16 characters and the name is the whole point of this
+     row, so it wraps to two lines rather than being cut to "Fresh O...".
+     Two lines is the cap: a third would misalign the figures beside it. */
+  /* Two lines are RESERVED for the name, not merely allowed: nicknames run to
+     16 characters, and letting one cell use one line while the next uses two
+     left the stat lines at different heights across the row. */
+  .mate b{font-size:11px;line-height:1.2;margin-top:4px;min-height:2.4em;
+    overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
+    word-break:break-word}
+  /* Stats on their own short lines: "day 19 · 202 cred" on one line is
+     wider than the cell and spills across the next figure. */
+  .mate em{display:block;font-size:9.5px;font-style:normal;color:var(--muted);
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .mate.me b{color:var(--accent,#1f7a46)}
   .matesNote{margin:4px 0 0;font-size:11px;color:var(--muted)}
   .whoami .av{width:30px;height:30px}
@@ -2481,7 +2491,7 @@
 <script type="module">
 import { newGame, doAction, canDo, unlocked, ACTIONS, phaseOf, nextUnlock, postingOdds, rivalOf,
          computePosting, CHOICES, GOAL, goalStatus,
-         shareText, MAX_DAY, STAT_MAX } from './game.js?v=20261204165520';
+         shareText, MAX_DAY, STAT_MAX } from './game.js?v=20261204175827';
 
 /* ---------- scene coordinates ----------
    The scene is scaled by a transform (see the stage), so a native
@@ -2513,11 +2523,11 @@ const ALLAWEE_NOTE = 'Allawee ₦77,000 — e never enter.';
 import { initNet, joinCamp, syncPlayer, platoonBoard, recentChat, postChat,
          postSuggestion, reportMessage, awardBoard, myAwards, laughChat,
          setPresence, campRoster, renameMe, setAvatar, online, prizeBoard, myPrize, platoonWar, claimPlatoonWin, logAd, savePushSub, campPulse,
-         myInvite, claimInvite, inviteRewards, hasToken , platoonMates} from './net.js?v=20261204165520';
-import { startMusic, stopMusic, musicOn, audioState, audioSupported, setRain, whenSilenced, wakeAudio, audible, say, sfx, BEAT, BAR } from './audio.js?v=20261204165520';
+         myInvite, claimInvite, inviteRewards, hasToken , platoonMates} from './net.js?v=20261204175827';
+import { startMusic, stopMusic, musicOn, audioState, audioSupported, setRain, whenSilenced, wakeAudio, audible, say, sfx, BEAT, BAR } from './audio.js?v=20261204175827';
 import { playHoop, playPenalty, playQuiz, playRegister, playParade,
          playMami, playHustle, playManOWar, playSaed, playSocial,
-         playDodge, playSocialise, playRehearse } from './minigames.js?v=20261204165520';
+         playDodge, playSocialise, playRehearse } from './minigames.js?v=20261204175827';
 
 /* Every dance animation is expressed in beats, so the steps are on-tempo
    whether or not the sound is playing — and genuinely on the beat when it is. */
@@ -12612,11 +12622,15 @@ async function drawPulse(){
    connected this second", which on a quiet day is nobody; this answers "who
    else picked platoon 7", which is a camp.
 
-   Every figure is a real player under the nickname they chose, wearing the
-   avatar they picked for themselves. None of it is invented and none of it may
-   ever become invented: the moment one of these is a generated person, the
-   whole row stops meaning anything. If the server has no mates to give, the
-   panel stays hidden rather than announcing that you are alone. */
+   Every figure is a real player under the nickname they chose. None of it is
+   invented and none of it may ever become invented: the moment one of these is
+   a generated person, the whole row stops meaning anything. If the server has
+   no mates to give, the panel stays hidden rather than announcing that you are
+   alone.
+
+   Faces: a player who has set an avatar wears it, but none had when this
+   shipped, so nameHash gives each person a stable face of their own instead.
+   That is a presentation default, not a claim about who they are. */
 let matesDrawn = 0;
 async function drawMates(){
   const el = $('mates');
@@ -12625,16 +12639,17 @@ async function drawMates(){
   const rows = await platoonMates(s.platoon, 5);
   if (!rows.length){ el.classList.add('hidden'); return; }
   matesDrawn = Date.now();
-  const cell = (av, nick, sub, me) =>
+  const cell = (av, nick, a, b, me) =>
     `<div class="mate${me ? ' me' : ''}">${figureSvg(av, s.platoon)}` +
-    `<b>${esc(nick)}</b><em>${esc(sub)}</em></div>`;
+    `<b>${esc(nick)}</b><em>${esc(a)}</em>${b ? `<em>${esc(b)}</em>` : ''}</div>`;
   el.innerHTML =
     `<h4 class="matesH">Platoon ${s.platoon}</h4><div class="matesRow">` +
-    cell(myAvatar(), s.name || 'You', `day ${s.day}`, true) +
+    cell(myAvatar(), s.name || 'You', `day ${s.day}`, '', true) +
     rows.map(m => cell(
       Number.isInteger(m.avatar) ? m.avatar : nameHash(m.nickname) % AV_N,
       m.nickname,
-      `day ${m.day} · ${m.cred} cred`
+      `${fmt(m.cred)} cred`,
+      `day ${m.day}`
     )).join('') +
     `</div><p class="matesNote">Real otondos who picked your platoon.</p>`;
   el.classList.remove('hidden');
