@@ -1910,6 +1910,20 @@
   .av{display:inline-block;width:24px;height:24px;border-radius:50%;vertical-align:-7px;
     flex:none;overflow:hidden}
   .av svg{display:block;width:100%;height:100%}
+  /* Platoon mates. Figures are drawn, never downloaded, so a full row of them
+     costs nothing on the wire and nothing on a slow phone. */
+  .mates{margin:16px 0 2px}
+  .matesH{margin:0 0 7px;font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--muted)}
+  .matesRow{display:flex;gap:9px;overflow-x:auto;padding-bottom:5px;-webkit-overflow-scrolling:touch}
+  .matesRow::-webkit-scrollbar{height:0}
+  .mate{flex:0 0 auto;width:58px;text-align:center}
+  .fig{display:block;width:42px;height:99px;margin:0 auto}
+  .fig svg{display:block;width:100%;height:100%}
+  .mate b{display:block;font-size:11px;line-height:1.25;margin-top:3px;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .mate em{display:block;font-size:10px;font-style:normal;color:var(--muted)}
+  .mate.me b{color:var(--accent,#1f7a46)}
+  .matesNote{margin:4px 0 0;font-size:11px;color:var(--muted)}
   .whoami .av{width:30px;height:30px}
   .msg .av{width:22px;height:22px;margin-right:6px;vertical-align:-6px}
   .who .av{width:20px;height:20px;margin-right:6px;vertical-align:-5px}
@@ -2326,6 +2340,7 @@
       <div class="actions" id="acts"></div>
       <p class="upnext" id="upnext"></p>
       <p class="whoami" id="whoami"></p>
+      <div class="mates hidden" id="mates"></div>
       <div class="badges" id="badges"></div>
       <div class="goal hidden" id="goal"></div>
       <button class="odds" id="odds" type="button"></button>
@@ -2466,7 +2481,7 @@
 <script type="module">
 import { newGame, doAction, canDo, unlocked, ACTIONS, phaseOf, nextUnlock, postingOdds, rivalOf,
          computePosting, CHOICES, GOAL, goalStatus,
-         shareText, MAX_DAY, STAT_MAX } from './game.js?v=20261203224851';
+         shareText, MAX_DAY, STAT_MAX } from './game.js?v=20261204165520';
 
 /* ---------- scene coordinates ----------
    The scene is scaled by a transform (see the stage), so a native
@@ -2498,11 +2513,11 @@ const ALLAWEE_NOTE = 'Allawee ₦77,000 — e never enter.';
 import { initNet, joinCamp, syncPlayer, platoonBoard, recentChat, postChat,
          postSuggestion, reportMessage, awardBoard, myAwards, laughChat,
          setPresence, campRoster, renameMe, setAvatar, online, prizeBoard, myPrize, platoonWar, claimPlatoonWin, logAd, savePushSub, campPulse,
-         myInvite, claimInvite, inviteRewards, hasToken } from './net.js?v=20261203224851';
-import { startMusic, stopMusic, musicOn, audioState, audioSupported, setRain, whenSilenced, wakeAudio, audible, say, sfx, BEAT, BAR } from './audio.js?v=20261203224851';
+         myInvite, claimInvite, inviteRewards, hasToken , platoonMates} from './net.js?v=20261204165520';
+import { startMusic, stopMusic, musicOn, audioState, audioSupported, setRain, whenSilenced, wakeAudio, audible, say, sfx, BEAT, BAR } from './audio.js?v=20261204165520';
 import { playHoop, playPenalty, playQuiz, playRegister, playParade,
          playMami, playHustle, playManOWar, playSaed, playSocial,
-         playDodge, playSocialise, playRehearse } from './minigames.js?v=20261203224851';
+         playDodge, playSocialise, playRehearse } from './minigames.js?v=20261204165520';
 
 /* Every dance animation is expressed in beats, so the steps are on-tempo
    whether or not the sound is playing — and genuinely on the beat when it is. */
@@ -12593,6 +12608,38 @@ async function drawPulse(){
                  : '';
 }
 
+/* Your platoon, as people (supabase/mates.sql). Presence answers "who is
+   connected this second", which on a quiet day is nobody; this answers "who
+   else picked platoon 7", which is a camp.
+
+   Every figure is a real player under the nickname they chose, wearing the
+   avatar they picked for themselves. None of it is invented and none of it may
+   ever become invented: the moment one of these is a generated person, the
+   whole row stops meaning anything. If the server has no mates to give, the
+   panel stays hidden rather than announcing that you are alone. */
+let matesDrawn = 0;
+async function drawMates(){
+  const el = $('mates');
+  if (!el || !s || !online()) return;
+  if (Date.now() - matesDrawn < 60000) return;     // the fetch itself is cached for five
+  const rows = await platoonMates(s.platoon, 5);
+  if (!rows.length){ el.classList.add('hidden'); return; }
+  matesDrawn = Date.now();
+  const cell = (av, nick, sub, me) =>
+    `<div class="mate${me ? ' me' : ''}">${figureSvg(av, s.platoon)}` +
+    `<b>${esc(nick)}</b><em>${esc(sub)}</em></div>`;
+  el.innerHTML =
+    `<h4 class="matesH">Platoon ${s.platoon}</h4><div class="matesRow">` +
+    cell(myAvatar(), s.name || 'You', `day ${s.day}`, true) +
+    rows.map(m => cell(
+      Number.isInteger(m.avatar) ? m.avatar : nameHash(m.nickname) % AV_N,
+      m.nickname,
+      `day ${m.day} · ${m.cred} cred`
+    )).join('') +
+    `</div><p class="matesNote">Real otondos who picked your platoon.</p>`;
+  el.classList.remove('hidden');
+}
+
 /* The rival's own posting, rolled once and kept, so the card says the same
    thing every time it is opened. Beating somebody is the part worth screenshot-
    ting — "I got Lagos, Chidi got Zamfara" is a better share than a bare result. */
@@ -12813,7 +12860,7 @@ const AV_BG   = ['#e8f0e4', '#fbe9d7', '#e4ecf6', '#f6e7c8', '#efe4f3', '#e6f1ef
 function nameHash(str){ let h = 7; for (const ch of String(str || '')) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return h; }
 const myAvatar = () => Number.isInteger(s && s.avatar) ? s.avatar : nameHash(s && s.name) % AV_N;
 const avatarOf = m => Number.isInteger(m.avatar) ? m.avatar : nameHash(m.nickname) % AV_N;
-function avatarSvg(i){
+function avatarHead(i){
   i = ((i % AV_N) + AV_N) % AV_N;
   const skin = AV_SKIN[i % 4], wear = AV_WEAR[i % 6], bg = AV_BG[(i * 5) % 6], hair = '#241c15';
   const cap = `<path d="M9 18a11 11 0 0 1 22 0v1H9z" fill="${hair}"/>`;
@@ -12839,13 +12886,73 @@ function avatarSvg(i){
     case 11: back = `<path d="M9 16v16M13 14v18M27 14v18M31 16v16" stroke="${hair}" stroke-width="3" stroke-linecap="round"/>`;
              front = cap; break;                                                                    // locs
   }
-  return `<span class="av"><svg viewBox="0 0 40 40" aria-hidden="true">
-    <circle cx="20" cy="20" r="20" fill="${bg}"/>${back}
-    <path d="M4 40c0-7 7-11 16-11s16 4 16 11z" fill="${wear}"/>
+  /* The face itself, in the 40x40 frame both callers draw in: the head-only
+     parts, with no background disc and no shoulders, so a full-body figure can
+     place the same head on a real body without redrawing twelve hairstyles. */
+  const face = `${back}
     <rect x="16" y="26" width="8" height="6" fill="${skin}"/>
     <circle cx="20" cy="19.5" r="10.5" fill="${skin}"/>${front}
     <circle cx="16" cy="21" r="1.2" fill="#1d1d1b"/><circle cx="24" cy="21" r="1.2" fill="#1d1d1b"/>
-    <path d="M17 25.5q3 2 6 0" stroke="#1d1d1b" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+    <path d="M17 25.5q3 2 6 0" stroke="#1d1d1b" stroke-width="1.1" fill="none" stroke-linecap="round"/>`;
+  return { face, skin, wear, bg };
+}
+
+function avatarSvg(i){
+  const { face, wear, bg } = avatarHead(i);
+  return `<span class="av"><svg viewBox="0 0 40 40" aria-hidden="true">
+    <circle cx="20" cy="20" r="20" fill="${bg}"/>
+    <path d="M4 40c0-7 7-11 16-11s16 4 16 11z" fill="${wear}"/>
+    ${face}
+  </svg></span>`;
+}
+
+/* Platoon kit. NYSC platoons are numbered 1-10 and in camp they are told apart
+   by colour, so the figures are too: a colour plus one of three patterns, which
+   is enough that two platoons standing together never read as the same side.
+   All of it is drawn, not downloaded — the whole cast costs zero bytes. */
+const PLATOON_KIT = [
+  null,                                          // index 0 unused; platoons are 1-10
+  { c: '#1f7a46', t: '#f3efe2', p: 'sash'  },    // 1  green
+  { c: '#2b5fa8', t: '#f3efe2', p: 'strip' },    // 2  blue
+  { c: '#c22d2d', t: '#1d1d1b', p: 'hoop'  },    // 3  red
+  { c: '#e0a21a', t: '#1f7a46', p: 'sash'  },    // 4  gold
+  { c: '#7a3f9d', t: '#f3efe2', p: 'strip' },    // 5  purple
+  { c: '#157f7a', t: '#f3efe2', p: 'hoop'  },    // 6  teal
+  { c: '#d96b1f', t: '#2b2b2b', p: 'sash'  },    // 7  orange
+  { c: '#8c2d4a', t: '#f3efe2', p: 'strip' },    // 8  maroon
+  { c: '#23356b', t: '#d6342c', p: 'hoop'  },    // 9  navy
+  { c: '#2b2b2b', t: '#f0a830', p: 'sash'  }     // 10 black
+];
+const platoonKit = n => PLATOON_KIT[((Number(n) - 1 + 10) % 10) + 1];
+
+/* A standing corper in platoon kit, head drawn by avatarHead so a mate's face
+   here is exactly the face they picked. 34x80 frame; scale it with CSS. */
+function figureSvg(i, platoon){
+  const { face, skin } = avatarHead(i);
+  const k = platoonKit(platoon);
+  /* Each pattern is drawn to sit inside the jersey rect below (x 8.4-25.6,
+     y 22-48) rather than being clipped to it: an SVG clipPath would need a
+     unique id per figure, and a whole platoon on one screen would collide. */
+  const pat =
+    k.p === 'sash'  ? `<path d="M9 23 L25 47" stroke="${k.t}" stroke-width="4.2" fill="none"/>`
+  : k.p === 'strip' ? `<path d="M12.4 22v26M17 22v26M21.6 22v26" stroke="${k.t}" stroke-width="2.2"/>`
+  :                   `<path d="M8.6 28h16.8M8.6 35h16.8M8.6 42h16.8" stroke="${k.t}" stroke-width="2.6"/>`;
+  return `<span class="fig"><svg viewBox="0 0 34 80" aria-hidden="true">
+    <ellipse cx="17" cy="77.4" rx="10" ry="2.2" fill="#000" opacity=".13"/>
+    <rect x="11.4" y="56" width="5.2" height="17" fill="${skin}"/>
+    <rect x="17.4" y="56" width="5.2" height="17" fill="${skin}"/>
+    <rect x="11.4" y="66" width="5.2" height="5" fill="#f3efe2"/>
+    <rect x="17.4" y="66" width="5.2" height="5" fill="#f3efe2"/>
+    <rect x="10.6" y="71.4" width="6.2" height="4.2" rx="1.8" fill="#2b2b2b"/>
+    <rect x="17.2" y="71.4" width="6.2" height="4.2" rx="1.8" fill="#2b2b2b"/>
+    <rect x="10" y="46" width="14" height="11" rx="2" fill="#2f3337"/>
+    <rect x="5.4" y="30" width="3.8" height="15" rx="1.9" fill="${skin}"/>
+    <rect x="24.8" y="30" width="3.8" height="15" rx="1.9" fill="${skin}"/>
+    <rect x="8.4" y="22" width="17.2" height="26" rx="2.6" fill="${k.c}"/>
+    <rect x="4.8" y="22" width="4.6" height="9" rx="2" fill="${k.c}"/>
+    <rect x="24.6" y="22" width="4.6" height="9" rx="2" fill="${k.c}"/>
+    ${pat}
+    <g transform="translate(5.6 0) scale(.57)">${face}</g>
   </svg></span>`;
 }
 
@@ -13615,10 +13722,11 @@ initNet({
      a returning winner should see it the second the camp screen loads. */
   drawPrizeHook();         // first: the leader line on the start card should not wait behind the awards (2026-11-24)
   drawPulse();             // how many played today, beside the live count
+  drawMates();             // the real people in your platoon, as figures
   /* Refreshed when the tab comes back rather than on a timer: a phone left on
      the camp screen for an hour should not keep asking, and campPulse() caches
      for five minutes so flicking between tabs costs nothing. */
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) drawPulse(); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden){ drawPulse(); drawMates(); } });
   mine = await myAwards();
   drawBadges();
   pushPresence();          // a resumed save is already in camp

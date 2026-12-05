@@ -2,7 +2,7 @@
    Every function is failure-tolerant on purpose: if Supabase is unset, slow,
    or down, the game must still be playable. Nothing here throws upward. */
 
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from './config.js?v=20261203224851';
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from './config.js?v=20261204165520';
 
 const TOKEN_KEY = 'otondo:token';
 let sb = null, token = null, channel = null;
@@ -212,6 +212,38 @@ export async function campPulse() {
     pulseCache = row; pulseAt = Date.now();
     return row;
   } catch (e) { console.warn('[otondo] camp pulse failed:', e.message); return pulseCache; }
+}
+
+/* The real people who picked your platoon (supabase/mates.sql), cached for
+   five minutes and keyed by platoon so switching platoons refetches.
+
+   These are not invented camp-mates and must never become invented ones. Every
+   row is a player who actually played, shown under the nickname they chose and
+   the avatar they picked for themselves. That is the whole point: a lone player
+   in an apparently empty camp is not alone, they are just out of step with
+   everyone else, and this is the honest way to say so.
+
+   Returns [] when Supabase is unreachable or mates.sql has not been run, so the
+   caller can simply render nothing. */
+let matesCache = {}, matesAt = {};
+export async function platoonMates(platoon, limit = 5) {
+  if (!sb || !platoon) return [];
+  const k = String(platoon);
+  if (matesCache[k] && Date.now() - (matesAt[k] || 0) < 300000) return matesCache[k];
+  try {
+    const { data, error } = await sb.rpc('platoon_mates',
+      { p_platoon: platoon, p_exclude: token, p_limit: limit });
+    if (error) throw error;
+    const rows = Array.isArray(data) ? data : [];
+    matesCache[k] = rows; matesAt[k] = Date.now();
+    return rows;
+  } catch (e) {
+    console.warn('[otondo] platoon mates failed:', e.message);
+    /* Remember the failure too, briefly. Without this a database that has not
+       run mates.sql is asked again on every tab focus, forever. */
+    if (!matesCache[k]){ matesCache[k] = []; matesAt[k] = Date.now() - 240000; }
+    return matesCache[k];
+  }
 }
 
 export async function recentChat(limit = 30) {
