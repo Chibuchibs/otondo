@@ -421,6 +421,13 @@ const VOICE = {
   toomuch: './sfx/you-too-much.m4a',
   welldone: './sfx/well-done.m4a',
   thief: './sfx/thief-shout-far.m4a',   // a Lagos street voice (screen recording, 2026-11-07) as the thief runs back across; band-limited 260Hz-2.6kHz + a little echo so it sits down the street ("blend it in")
+  /* Three bursts off one street recording (2026-12-04), denoised by spectral
+     subtraction and cut at the word: the user picked which burst goes where.
+     Close-up voices, not "down the street", so they are not band-limited and
+     they duck the music like the rest. */
+  sharp:  './sfx/police-sharp.m4a',     // after the officer takes the ₦200 and waves you on
+  settle: './sfx/agbero-settle.m4a',    // as the agbero steps out with his "Settle ₦200" sign
+  ouch:   './sfx/pothole-ouch.m4a',     // you went into the hole, or walked into the parked car
 };
 const VOICE_LEVEL = 0.9, DUCK = 0.55;
 /* Lines that are part of the street rather than said to you: the music does
@@ -431,7 +438,7 @@ const NO_DUCK = { thief: true, water: true, akara: true, akaraWalk: true, kunu: 
 /* Per-line level against VOICE_LEVEL. Jolaolu's lines measure as loud as the
    rest, but her brighter voice carries further over the music, so they sit a
    little lower (about -2.5dB). */
-const VOICE_GAIN = { akara: 0.75, akaraWalk: 0.75, oya: 0.8, thief: 0.55 };   // oya: "slightly reduce", about -2dB; thief: "lower the voice", about -5dB, a voice from down the street
+const VOICE_GAIN = { akara: 0.75, akaraWalk: 0.75, oya: 0.8, thief: 0.55, sharp: 0.8, settle: 0.8, ouch: 0.8 };   // oya: "slightly reduce", about -2dB; thief: "lower the voice", about -5dB, a voice from down the street
 const VGRID = 0.058, VLEAD = 0.08; // the track's beats sit 58ms early; each clip has 80ms of lead-in
 let musicGain = null, voiceFree = 0, lastSaid = '', saidCount = 0;
 const voiceBufs = {};

@@ -1097,9 +1097,16 @@
      cleans up after itself so a half-finished tap can't strand a figure. */
   .corper{cursor:pointer;-webkit-tap-highlight-color:transparent}
   .corper.hailing{animation-play-state:paused}
-  .corper.hailing .leg,.corper.hailing .leg2{animation:none}
+  /* He is standing still with one hand up, so everything except that hand
+     stops. Only the legs and the hailing arm were listed here: the other arm
+     went on swinging and the torso went on bobbing over planted feet, which
+     reads as a man walking on the spot (user, 2026-12-07: "moving awkward",
+     "arms are not swinging"). .riding already stops the same six things. */
+  .corper.hailing .leg,.corper.hailing .leg2,
+  .corper.hailing .arm,.corper.hailing .torso{animation:none}
   .corper.hailing .arm2{animation:hail .46s ease-in-out infinite}
-  .corper.hailing .shin,.corper.hailing .arm2 .fore{animation:none}
+  .corper.hailing .shin,.corper.hailing .arm .fore,
+  .corper.hailing .arm2 .fore{animation:none}
   @keyframes hail{0%,100%{transform:rotate(-142deg)}50%{transform:rotate(-112deg)}}
   /* riding: everything stops swinging and the whole figure drops onto the seat */
   .corper.riding{animation-play-state:paused;transform:translateY(12px) scale(.86)}
@@ -2491,7 +2498,7 @@
 <script type="module">
 import { newGame, doAction, canDo, unlocked, ACTIONS, phaseOf, nextUnlock, postingOdds, rivalOf,
          computePosting, CHOICES, GOAL, goalStatus,
-         shareText, MAX_DAY, STAT_MAX } from './game.js?v=20261204175827';
+         shareText, MAX_DAY, STAT_MAX } from './game.js?v=20261207025900';
 
 /* ---------- scene coordinates ----------
    The scene is scaled by a transform (see the stage), so a native
@@ -2523,11 +2530,11 @@ const ALLAWEE_NOTE = 'Allawee ₦77,000 — e never enter.';
 import { initNet, joinCamp, syncPlayer, platoonBoard, recentChat, postChat,
          postSuggestion, reportMessage, awardBoard, myAwards, laughChat,
          setPresence, campRoster, renameMe, setAvatar, online, prizeBoard, myPrize, platoonWar, claimPlatoonWin, logAd, savePushSub, campPulse,
-         myInvite, claimInvite, inviteRewards, hasToken , platoonMates} from './net.js?v=20261204175827';
-import { startMusic, stopMusic, musicOn, audioState, audioSupported, setRain, whenSilenced, wakeAudio, audible, say, sfx, BEAT, BAR } from './audio.js?v=20261204175827';
+         myInvite, claimInvite, inviteRewards, hasToken , platoonMates} from './net.js?v=20261207025900';
+import { startMusic, stopMusic, musicOn, audioState, audioSupported, setRain, whenSilenced, wakeAudio, audible, say, sfx, BEAT, BAR } from './audio.js?v=20261207025900';
 import { playHoop, playPenalty, playQuiz, playRegister, playParade,
          playMami, playHustle, playManOWar, playSaed, playSocial,
-         playDodge, playSocialise, playRehearse } from './minigames.js?v=20261204175827';
+         playDodge, playSocialise, playRehearse } from './minigames.js?v=20261207025900';
 
 /* Every dance animation is expressed in beats, so the steps are on-tempo
    whether or not the sound is playing — and genuinely on the beat when it is. */
@@ -7902,7 +7909,7 @@ function checkResolve(how){
     s.money -= 200;
     floatCost(c.p, `-${naira(200)}`);
     if (Math.random() < .15){ line = 'You wan bribe officer?! Na anti-bribe week!'; hold = 2600; s.cred = Math.max(0, (s.cred || 0) - 5); msg = 'Sting operation! You settle, and they catch you. -5 credibility'; }
-    else { line = 'Oya go, no tell anybody.'; s.cred = Math.max(0, (s.cred || 0) - 2); msg = 'You settle police ₦200. E fast, but e no fine. -2 credibility'; }
+    else { line = 'Oya go, no tell anybody.'; s.cred = Math.max(0, (s.cred || 0) - 2); msg = 'You settle police ₦200. E fast, but e no fine. -2 credibility'; say('sharp'); }   // a voice off the street once he has collected (user, 2026-12-07)
   } else {
     line = 'You dey deaf? Oya come!'; hold = 3000;
     s.money -= 400; s.energy = Math.max(0, s.energy - 3);
@@ -8958,6 +8965,7 @@ function slipOn(p){
   tell(ob.fell);
   p.classList.add('jumping');
   if (kind === 'car' || kind === 'tout' || kind === 'bin') p.classList.add('bumped');   // in front, where you can see him
+  if (kind === 'car') say('ouch');                 // same shout as the hole (user, 2026-12-07)
   p.style.animationPlayState = 'paused';
   const drift = calm() ? null : p.animate([{ transform: 'translateX(0)' },
     { transform: `translateX(${-ROAD_SPEED * DUR / 1000}px)` }],
@@ -9016,6 +9024,7 @@ function fallIn(p){
   if (s && potKind === 'pothole'){ s.fell = (s.fell || 0) + 1; save(); drawTally(); }   // the tally is Mr. Pothole's
   const fallCost = kitCut(OBSTACLE[potKind].miss ?? FALL_COST);   // jungle boots: half
   tell(OBSTACLE[potKind].fell);
+  if (potKind === 'pothole') say('ouch');          // user, 2026-12-07
   p.classList.add('sunk');
   /* Stop walking the moment he goes in. Left running, he covered 27px during
      the drop — the hole's whole half-width — and went under at the far rim.
@@ -9400,6 +9409,7 @@ function offerTick(){
       jumpTag.textContent = OBSTACLE[potKind].tag;
       jumpTag.style.display = 'block';
       if (potKind === 'flood' && !pothole.classList.contains('crossed')) toutSay('Oga, I go push you!', 'paid floodSay', 2600);
+      if (potKind === 'tout') say('settle');        // his voice as the "Settle ₦200" sign goes up (user, 2026-12-07)
       replayTag(jumpTag);
       delete jumpTag.dataset.gap0;
     }
