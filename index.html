@@ -2498,7 +2498,7 @@
 <script type="module">
 import { newGame, doAction, canDo, unlocked, ACTIONS, phaseOf, nextUnlock, postingOdds, rivalOf,
          computePosting, CHOICES, GOAL, goalStatus,
-         shareText, MAX_DAY, STAT_MAX } from './game.js?v=20261207025900';
+         shareText, MAX_DAY, STAT_MAX } from './game.js?v=20261207031422';
 
 /* ---------- scene coordinates ----------
    The scene is scaled by a transform (see the stage), so a native
@@ -2530,11 +2530,11 @@ const ALLAWEE_NOTE = 'Allawee ₦77,000 — e never enter.';
 import { initNet, joinCamp, syncPlayer, platoonBoard, recentChat, postChat,
          postSuggestion, reportMessage, awardBoard, myAwards, laughChat,
          setPresence, campRoster, renameMe, setAvatar, online, prizeBoard, myPrize, platoonWar, claimPlatoonWin, logAd, savePushSub, campPulse,
-         myInvite, claimInvite, inviteRewards, hasToken , platoonMates} from './net.js?v=20261207025900';
-import { startMusic, stopMusic, musicOn, audioState, audioSupported, setRain, whenSilenced, wakeAudio, audible, say, sfx, BEAT, BAR } from './audio.js?v=20261207025900';
+         myInvite, claimInvite, inviteRewards, hasToken , platoonMates} from './net.js?v=20261207031422';
+import { startMusic, stopMusic, musicOn, audioState, audioSupported, setRain, whenSilenced, wakeAudio, audible, say, sfx, BEAT, BAR } from './audio.js?v=20261207031422';
 import { playHoop, playPenalty, playQuiz, playRegister, playParade,
          playMami, playHustle, playManOWar, playSaed, playSocial,
-         playDodge, playSocialise, playRehearse } from './minigames.js?v=20261207025900';
+         playDodge, playSocialise, playRehearse } from './minigames.js?v=20261207031422';
 
 /* Every dance animation is expressed in beats, so the steps are on-tempo
    whether or not the sound is playing — and genuinely on the beat when it is. */
@@ -5035,6 +5035,28 @@ DISTRICTS.push({ name: 'OJUELEGBA', area: 'SURULERE', shops: YABA_SHOPS, towers:
    Computer Village keep the Skills ad. After the end date it all goes away. */
 const PRIZE_END = Date.parse('2027-01-11T00:00:00+01:00');
 const PRIZE_ON = Date.now() < PRIZE_END;
+/* The same history as the comment above, as data, because a WON week has to
+   be quoted at what IT advertised, not at today's figure. The card used to say
+   ₦10,000 to every winner; the week of 30 Nov carried ₦20,000 for two of its
+   days, so the winner of that week would have been told the wrong number and
+   had every right to argue (found 2026-12-07).
+   A week is quoted at the amount standing when it CLOSED, on its Sunday
+   (user's call, 2026-12-07). The week of 30 Nov carried ₦20,000 for two of
+   its days before the cut on the 3rd, so the alternative — the highest figure
+   the week ever showed — would have paid ₦20,000 to a 54-credibility winner.
+   Both weeks decided so far close at ₦10,000. If a week's amount is ever cut
+   mid-week again, anyone who saw the higher number will be quoted the lower
+   one, so cut it between weeks, not inside one.
+   Keep this in step with prize.sql's header. */
+const PRIZE_STEPS = [['2026-11-19', 5000], ['2026-11-24', 10000],
+                     ['2026-12-01', 20000], ['2026-12-03', 10000]];
+const prizeAt = t => { let v = PRIZE_STEPS[0][1];
+  for (const [d, amt] of PRIZE_STEPS) if (Date.parse(d + 'T00:00:00+01:00') <= t) v = amt;
+  return v; };
+/* weekIso is the week's Monday, as prize_winners.week stores it. Midday, so a
+   DST-free +01:00 and a stray hour either way still land on the same day; the
+   Sunday it closed on is that Monday plus six. */
+const prizeWon = weekIso => prizeAt(Date.parse(weekIso + 'T12:00:00+01:00') + 6 * 864e5);
 const PRIZE_BOARD = { sign: 'PRIZE BOARD', w: 112, billboard: true, ad: 'prize' };
 if (PRIZE_ON){
   const slot = SHOPS.findIndex(c => c.ad === 'skills');
@@ -13531,7 +13553,7 @@ function showPrize(){
     const body = `Claim code: ${w.code}\nPhone number: \nNetwork (MTN, Airtel, Glo, 9mobile): \n`;
     $('prizeCard').innerHTML = `
       <div class="hoorayBig" id="prizeH">You top the board! 🏆</div>
-      <p>The <b>${esc(String(w.cred))} credibility</b> you earned won the week. Your ₦10,000 airtime dey wait.</p>
+      <p>The <b>${esc(String(w.cred))} credibility</b> you earned won the week. Your <b>${naira(prizeWon(w.week))}</b> airtime dey wait.</p>
       <div class="pzCode">${esc(w.code)}</div>
       <p style="font-size:13.5px">Email this code with your phone number and network to <b>${PRIZE_MAIL}</b> by ${prizeDay(w.deadline)}.</p>
       <a class="primary" style="display:block;text-decoration:none" href="mailto:${PRIZE_MAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}">Email my claim</a>
@@ -13571,7 +13593,7 @@ async function drawPrizeBox(){
   if (!b && !w){ box.classList.add('hidden'); return; }
   if (!PRIZE_ON && !w){ box.classList.add('hidden'); return; }
   let html;
-  if (w) html = `<h3>🎉 You won ₦10,000 airtime!</h3>
+  if (w) html = `<h3>🎉 You won ${naira(prizeWon(w.week))} airtime!</h3>
       <p class="pzMe">Claim code <b>${esc(w.code)}</b>. Email it with your phone number to ${PRIZE_MAIL} by ${prizeDay(w.deadline)}.</p>
       <button type="button" data-pz="1">How to claim</button>`;
   else {
