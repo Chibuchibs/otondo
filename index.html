@@ -2498,7 +2498,7 @@
 <script type="module">
 import { newGame, doAction, canDo, unlocked, ACTIONS, phaseOf, nextUnlock, postingOdds, rivalOf,
          computePosting, CHOICES, GOAL, goalStatus,
-         shareText, MAX_DAY, STAT_MAX } from './game.js?v=20261207235038';
+         shareText, MAX_DAY, STAT_MAX } from './game.js?v=20261207235528';
 
 /* ---------- scene coordinates ----------
    The scene is scaled by a transform (see the stage), so a native
@@ -2530,11 +2530,11 @@ const ALLAWEE_NOTE = 'Allawee ₦77,000 — e never enter.';
 import { initNet, joinCamp, syncPlayer, platoonBoard, recentChat, postChat,
          postSuggestion, reportMessage, awardBoard, myAwards, laughChat,
          setPresence, campRoster, renameMe, setAvatar, online, prizeBoard, myPrize, platoonWar, claimPlatoonWin, logAd, savePushSub, campPulse,
-         myInvite, claimInvite, inviteRewards, hasToken , platoonMates} from './net.js?v=20261207235038';
-import { startMusic, stopMusic, musicOn, audioState, audioSupported, setRain, whenSilenced, wakeAudio, audible, say, sfx, BEAT, BAR } from './audio.js?v=20261207235038';
+         myInvite, claimInvite, inviteRewards, hasToken , platoonMates} from './net.js?v=20261207235528';
+import { startMusic, stopMusic, musicOn, audioState, audioSupported, setRain, whenSilenced, wakeAudio, audible, say, sfx, BEAT, BAR } from './audio.js?v=20261207235528';
 import { playHoop, playPenalty, playQuiz, playRegister, playParade,
          playMami, playHustle, playManOWar, playSaed, playSocial,
-         playDodge, playSocialise, playRehearse } from './minigames.js?v=20261207235038';
+         playDodge, playSocialise, playRehearse } from './minigames.js?v=20261207235528';
 
 /* Every dance animation is expressed in beats, so the steps are on-tempo
    whether or not the sound is playing — and genuinely on the beat when it is. */
@@ -9431,7 +9431,6 @@ function offerTick(){
       jumpTag.textContent = OBSTACLE[potKind].tag;
       jumpTag.style.display = 'block';
       if (potKind === 'flood' && !pothole.classList.contains('crossed')) toutSay('Oga, I go push you!', 'paid floodSay', 2600);
-      if (potKind === 'tout') say('settle');        // his voice as the "Settle ₦200" sign goes up (user, 2026-12-07)
       replayTag(jumpTag);
       delete jumpTag.dataset.gap0;
     }
