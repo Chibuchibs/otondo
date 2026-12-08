@@ -438,7 +438,17 @@ const NO_DUCK = { thief: true, water: true, akara: true, akaraWalk: true, kunu: 
 /* Per-line level against VOICE_LEVEL. Jolaolu's lines measure as loud as the
    rest, but her brighter voice carries further over the music, so they sit a
    little lower (about -2.5dB). */
-const VOICE_GAIN = { akara: 0.75, akaraWalk: 0.75, oya: 0.8, thief: 0.55, sharp: 0.8, settle: 0.8, ouch: 0.8 };   // oya: "slightly reduce", about -2dB; thief: "lower the voice", about -5dB, a voice from down the street
+const VOICE_GAIN = { akara: 0.75, akaraWalk: 0.75, oya: 0.8, thief: 0.55, sharp: 0.6, settle: 0.6, ouch: 0.6 };   // oya: "slightly reduce", about -2dB; thief: "lower the voice", about -5dB, a voice from down the street
+/* The three street bursts sat on top of the track instead of inside it: they
+   are the only lines recorded close, so they arrive full-range and dry while
+   everything else is already phone-band. Run them through the same band a
+   phone speaker and a street would leave (220Hz-3.6kHz) and dip the music
+   less for them, so they read as something happening in the scene rather
+   than as a line cut over the music (user, 2026-12-07: "blend the new voice
+   further into the music"). thief got the same treatment baked into its file. */
+const VOICE_BLEND = { sharp: true, settle: true, ouch: true };
+const BLEND_DUCK = 0.78;   // against DUCK 0.55: the track barely steps aside
+
 const VGRID = 0.058, VLEAD = 0.08; // the track's beats sit 58ms early; each clip has 80ms of lead-in
 let musicGain = null, voiceFree = 0, lastSaid = '', saidCount = 0;
 const voiceBufs = {};
@@ -479,14 +489,20 @@ export function say(name, { queue = false } = {}) {
     lastSaid = Array.isArray(VOICE[name]) ? `${name}/${path.split('/').pop()}` : name; saidCount++;
     const src = ctx.createBufferSource(); src.buffer = buf;
     const g = ctx.createGain(); g.gain.value = VOICE_LEVEL * (VOICE_GAIN[name] || 1);
-    src.connect(g).connect(ctx.destination);
+    let out = g;
+    if (VOICE_BLEND[name]) {
+      const hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 220; hp.Q.value = 0.5;
+      const lp = ctx.createBiquadFilter(); lp.type = 'lowpass';  lp.frequency.value = 3600; lp.Q.value = 0.5;
+      g.connect(hp).connect(lp); out = lp;
+    }
+    src.connect(g); out.connect(ctx.destination);
     src.start(at);
     if (musicGain && !NO_DUCK[name]) {
       /* Back to the music's own level, not to whatever the gain read at the
          moment: a line queued behind another was called mid-dip, and
          "restoring" to that left the music a little quieter every time. */
       const full = usingTrack ? TRACK.level : 1, mg = musicGain.gain;
-      mg.setTargetAtTime(full * DUCK, at, 0.03);
+      mg.setTargetAtTime(full * (VOICE_BLEND[name] ? BLEND_DUCK : DUCK), at, 0.03);
       mg.setTargetAtTime(full, at + buf.duration - 0.1, 0.15);
     }
   });
