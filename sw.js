@@ -24,7 +24,7 @@
  * only ever used when the network fails, which is what makes the game open at
  * all on a dead connection.
  */
-const BUILD   = '20261207235528';            // replaced by build.sh
+const BUILD   = '20261213144234';            // replaced by build.sh
 const APP     = 'otondo-app-' + BUILD;
 const MEDIA_V = 'v1';                   // bump by hand when audio or icons change
 const MEDIA   = 'otondo-media-' + MEDIA_V;
@@ -62,10 +62,18 @@ self.addEventListener('fetch', e => {
     e.respondWith((async () => {
       try {
         const res = await fetch(req);
-        if (res && res.ok) (await caches.open(APP)).put('/index.html', res.clone());
+        /* Only the game itself is the offline shell. Before 13 Dec 2026 any
+           navigation was stored under '/index.html', so opening a guide page
+           (/otondo-meaning/ and the rest) overwrote the cached game with an
+           article, and the next offline launch showed the article instead. */
+        if (res && res.ok) {
+          const shell = url.pathname === '/' || url.pathname === '/index.html';
+          (await caches.open(APP)).put(shell ? '/index.html' : req, res.clone());
+        }
         return res;
       } catch {
-        return (await caches.match('/index.html'))
+        return (await caches.match(req, { ignoreSearch: true }))
+            || (await caches.match('/index.html'))
             || new Response('<meta charset="utf-8"><body style="font:16px system-ui;padding:24px">'
                           + 'Otondo needs the network the first time. Try again when you have data.',
                             { headers: { 'Content-Type': 'text/html; charset=utf-8' } });

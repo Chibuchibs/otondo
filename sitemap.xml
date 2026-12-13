@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://otondo.ng/</loc><lastmod>2026-11-19</lastmod></url>
+  <url><loc>https://otondo.ng/</loc><lastmod>2026-12-13</lastmod><priority>1.0</priority></url>
+  <url><loc>https://otondo.ng/otondo-meaning/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
+  <url><loc>https://otondo.ng/nysc-camp-slang/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
+  <url><loc>https://otondo.ng/nysc-camp-packing-list/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
+  <url><loc>https://otondo.ng/nysc-camp-survival-guide/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
+  <url><loc>https://otondo.ng/nysc-allowance/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
 </urlset>

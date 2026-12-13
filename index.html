@@ -36,13 +36,15 @@
  {"@type":"WebSite","@id":"https://otondo.ng/#website","url":"https://otondo.ng/","name":"Otondo",
   "alternateName":["Otondo game","otondo.ng"],"inLanguage":"en-NG"},
  {"@type":"VideoGame","@id":"https://otondo.ng/#game","name":"Otondo","url":"https://otondo.ng/",
-  "description":"Free in your browser, no download. Walk Allen Avenue, Broad Street, Lekki, Computer Village and Ojuelegba, dodge Mr. Pothole, and survive 21 days of NYSC camp.",
+  "description":"Free in your browser, no download. Survive 21 days of NYSC camp, walk Allen Avenue, Broad Street, Lekki, Computer Village and Ojuelegba, dodge Mr. Pothole \u2014 and win \u20a610,000 airtime if you top the week.",
   "image":"https://otondo.ng/share.png","genre":["Simulation","Casual"],"gamePlatform":"Web browser",
   "applicationCategory":"Game","operatingSystem":"Any","inLanguage":"en-NG","isAccessibleForFree":true,
   "publisher":{"@type":"Organization","name":"Haggle & Dende Limited","url":"https://otondo.ng/"}}
 ]}
 </script>
 <style>
+  .guides{margin:.4rem 0 0;padding-left:1.1rem}
+  .guides li{margin:.25rem 0}
   :root{
     --khaki:#9a8f5f; --khaki-dk:#6f6742; --khaki-lt:#b9ae7c;
     --green:#0a7a43; --green-dk:#065c32; --green-lt:#d9ece1;
@@ -2476,6 +2478,18 @@
        parade, Man O War, Mami market and bad beans. Build your credibility, keep your belle full,
        make the money last, then find out where dem post you. In camp, an otondo is the fresh corper
        who doesn't know how things work yet. Everybody starts as one.</p>
+    <!-- Real links to the guides, for readers and for Google. Until 13 Dec 2026
+         this page had no internal links at all, which is half of why nothing
+         ranked: one URL and 486 words is not a site. See notes/seo-2026-12-13.md
+         and pages/generate.py. -->
+    <h3>Guides for corps members</h3>
+    <ul class="guides">
+      <li><a href="/otondo-meaning/">What &ldquo;otondo&rdquo; means</a> — the camp slang, explained</li>
+      <li><a href="/nysc-camp-survival-guide/">NYSC camp survival guide</a> — how the 21 days actually work</li>
+      <li><a href="/nysc-camp-packing-list/">NYSC camp packing list</a> — what earns its space in the bag</li>
+      <li><a href="/nysc-allowance/">NYSC allowance</a> — how much allawee is, and when it pays</li>
+      <li><a href="/nysc-camp-slang/">NYSC camp slang</a> — 24 words you will hear in week one</li>
+    </ul>
   </section>
   <footer>
     Advertise on Otondo — put your brand on the danfo, a Mami stall or the
@@ -2498,7 +2512,7 @@
 <script type="module">
 import { newGame, doAction, canDo, unlocked, ACTIONS, phaseOf, nextUnlock, postingOdds, rivalOf,
          computePosting, CHOICES, GOAL, goalStatus,
-         shareText, MAX_DAY, STAT_MAX } from './game.js?v=20261207235528';
+         shareText, MAX_DAY, STAT_MAX } from './game.js?v=20261213144234';
 
 /* ---------- scene coordinates ----------
    The scene is scaled by a transform (see the stage), so a native
@@ -2530,11 +2544,11 @@ const ALLAWEE_NOTE = 'Allawee ₦77,000 — e never enter.';
 import { initNet, joinCamp, syncPlayer, platoonBoard, recentChat, postChat,
          postSuggestion, reportMessage, awardBoard, myAwards, laughChat,
          setPresence, campRoster, renameMe, setAvatar, online, prizeBoard, myPrize, platoonWar, claimPlatoonWin, logAd, savePushSub, campPulse,
-         myInvite, claimInvite, inviteRewards, hasToken , platoonMates} from './net.js?v=20261207235528';
-import { startMusic, stopMusic, musicOn, audioState, audioSupported, setRain, whenSilenced, wakeAudio, audible, say, sfx, BEAT, BAR } from './audio.js?v=20261207235528';
+         myInvite, claimInvite, inviteRewards, hasToken , platoonMates} from './net.js?v=20261213144234';
+import { startMusic, stopMusic, musicOn, audioState, audioSupported, setRain, whenSilenced, wakeAudio, audible, say, sfx, BEAT, BAR } from './audio.js?v=20261213144234';
 import { playHoop, playPenalty, playQuiz, playRegister, playParade,
          playMami, playHustle, playManOWar, playSaed, playSocial,
-         playDodge, playSocialise, playRehearse } from './minigames.js?v=20261207235528';
+         playDodge, playSocialise, playRehearse } from './minigames.js?v=20261213144234';
 
 /* Every dance animation is expressed in beats, so the steps are on-tempo
    whether or not the sound is playing — and genuinely on the beat when it is. */
